@@ -663,6 +663,30 @@
   .pf-photos img.photo-missing{ opacity:.35; }
   .pf-empty{ padding:24px 12px; text-align:center; color:var(--text-secondary); background:var(--surface-1); border:1px dashed var(--baseline); border-radius:12px; }
   .ea-feedlink{ display:inline-block; margin-top:10px; font-size:14px; font-weight:600; color:var(--series-1); text-decoration:none; }
+
+  /* ===== Daily updates & photos compliance (Today tab, Collector view) ===== */
+  .dc-bar{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; }
+  .dc-bar input[type=date]{ font-size:16px; padding:9px 10px; border:1px solid var(--baseline); border-radius:9px; background:#fff; font-family:inherit; }
+  .dc-bar button{ border:1px solid var(--baseline); background:var(--surface-1); border-radius:9px; padding:9px 13px; font-size:14px; font-weight:600; cursor:pointer; min-height:40px; }
+  .dc-bar button:disabled{ opacity:.45; cursor:default; }
+  .dc-totals{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:12px; }
+  .dc-total{ background:var(--surface-1); border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+  .dc-total .n{ font-size:26px; font-weight:800; line-height:1.1; } .dc-total .l{ font-size:12.5px; color:var(--text-secondary); margin-top:2px; }
+  .dc-total.bad .n{ color:var(--critical); } .dc-total.warn .n{ color:#b36b00; } .dc-total.good .n{ color:var(--good); }
+  .dc-card{ background:var(--surface-1); border:1px solid var(--border); border-radius:12px; margin-bottom:10px; overflow:hidden; }
+  .dc-head{ width:100%; display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; padding:12px 14px; background:none; border:0; text-align:left; font:inherit; cursor:pointer; color:inherit; min-height:54px; }
+  .dc-name{ flex:1 1 140px; font-weight:700; font-size:15px; }
+  .dc-chip{ font-size:12px; font-weight:700; padding:4px 9px; border-radius:999px; white-space:nowrap; background:var(--gridline); color:var(--text-primary); }
+  .dc-chip.ok{ background:var(--good-bg); color:#0a6a0a; } .dc-chip.bad{ background:var(--critical-bg); color:#8a1f1f; } .dc-chip.warn{ background:var(--warning-bg); color:#8a5a00; }
+  .dc-detail{ padding:4px 14px 14px; border-top:1px solid var(--border); font-size:13.5px; }
+  .dc-detail h4{ margin:12px 0 4px; font-size:13px; } .dc-detail ul{ margin:0; padding-left:18px; } .dc-detail li{ margin:2px 0; }
+  .dc-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:6px; }
+  table.dc-matrix{ border-collapse:collapse; min-width:100%; font-size:13px; }
+  .dc-matrix th, .dc-matrix td{ border:1px solid var(--gridline); padding:6px 8px; text-align:center; white-space:nowrap; }
+  .dc-matrix th:first-child, .dc-matrix td:first-child{ text-align:left; position:sticky; left:0; background:var(--surface-1); font-weight:600; }
+  .dc-matrix td.cell{ cursor:pointer; } .dc-matrix td.cell small{ display:block; color:var(--text-secondary); font-size:11px; }
+  .dc-matrix td.c-good{ background:var(--good-bg); } .dc-matrix td.c-mid{ background:var(--warning-bg); } .dc-matrix td.c-bad{ background:var(--critical-bg); } .dc-matrix td.c-none{ color:var(--text-muted); }
+  .dc-matrix th.sel, .dc-matrix td.sel{ outline:2px solid var(--series-1); outline-offset:-2px; }
 </style>
 </head>
 <body>
@@ -708,6 +732,17 @@
     <h2 class="sectiontitle">🧑‍💼 Engineering Assistant-wise updates today</h2>
     <p class="section-note" id="eaUnassignedNote"></p>
     <div class="dept-grid" id="eaTileGrid"></div>
+  </section>
+
+  <section class="detail-section collector-view" id="dailyCompliance">
+    <h2 class="sectiontitle">📅 Daily updates &amp; photos — who is pending</h2>
+    <div class="dc-bar">
+      <button type="button" id="dcPrev" aria-label="Previous day">‹ Prev</button>
+      <input type="date" id="dcDate" aria-label="Choose a day">
+      <button type="button" id="dcNext" aria-label="Next day">Next ›</button>
+      <button type="button" id="dcToday">Today</button>
+    </div>
+    <div id="dcBody"></div>
   </section>
 
   <section class="detail-section collector-view">
@@ -2018,6 +2053,7 @@ function eaActivitySummary(){
 }
 function renderEaTiles(){
   if (window.__eaPortalReady) renderEaPortal();
+  if (window.__dcReady) renderDailyCompliance();
   const wrap = document.getElementById('eaTileGrid');
   if (!wrap) return;
   const { rows, unassignedCount } = eaActivitySummary();
@@ -3257,6 +3293,92 @@ document.getElementById('edTodayPhotos').addEventListener('change', async e=>{
 });
 
 
+
+
+// ===================== Daily updates & photos — who is pending (Today tab) =====================
+// For a chosen day (default today): per Engineering Assistant, how many of their ACTIVE (not completed) assigned works got an update
+// that day, which are still pending, and which were updated WITHOUT a photo (a work reported "not done" doesn't need photos).
+// Built purely from the shared work log, so it works for every past day too. Uses each work's CURRENT EA assignment.
+let dcDate = todayStr();
+const dcOpen = new Set();
+function dcDayStats(dateStr){
+  const logsByKey = {};
+  workLog.forEach(l=>{ if (l.date === dateStr) (logsByKey[l.key] = logsByKey[l.key] || []).push(l); });
+  const rows = eaNamesLive().map(name=>{
+    const active = eaItemsFor(name).filter(it=> !eaIsDone(it));
+    const upd = [], pend = [], noPhoto = [], withPhoto = [];
+    active.forEach(it=>{
+      const es = logsByKey[itemKey(it)] || [];
+      if (!es.length){ pend.push(it); return; }
+      upd.push(it);
+      const notes = es.filter(l=> l.type !== 'payment');
+      const hasPhoto = notes.some(l=> Array.isArray(l.photos) && l.photos.length);
+      const allNo = notes.length > 0 && notes.every(l=> l.workDone === 'no');
+      if (hasPhoto) withPhoto.push(it); else if (!allNo) noPhoto.push(it);
+    });
+    return { name, assigned: active.length, upd, pend, noPhoto, withPhoto };
+  });
+  const sum = f => rows.reduce((n,r)=> n + f(r), 0);
+  return { rows, assigned: sum(r=>r.assigned), updated: sum(r=>r.upd.length), pending: sum(r=>r.pend.length), noPhoto: sum(r=>r.noPhoto.length), withPhoto: sum(r=>r.withPhoto.length) };
+}
+function dcShift(dateStr, delta){ const d = new Date(dateStr + 'T12:00:00'); d.setDate(d.getDate() + delta); return d.toLocaleDateString('en-CA'); }
+function dcListHtml(items){ return items.length ? `<ul>${items.map(it=>`<li>${esc(it.item)}${it.area?` <span style="color:var(--text-secondary)">— ${esc(it.area)}</span>`:''}</li>`).join('')}</ul>` : '<div style="color:var(--text-secondary)">None 🎉</div>'; }
+function renderDailyCompliance(){
+  const body = document.getElementById('dcBody');
+  if (!body) return;
+  const today = todayStr();
+  const inp = document.getElementById('dcDate');
+  inp.max = today; if (inp.value !== dcDate) inp.value = dcDate;
+  document.getElementById('dcNext').disabled = dcDate >= today;
+  const st = dcDayStats(dcDate);
+  const unassigned = allItems.filter(it=> !(it.assigned_ea||'').trim() && !eaIsDone(it)).length;
+  let h = `<div class="section-note" style="margin:0 0 10px;"><b>${esc(dayLabel(dcDate))}</b>${unassigned ? ` · ⚠️ ${unassigned} active work${unassigned===1?' has':'s have'} no EA assigned (not counted below)` : ''}</div>`;
+  h += `<div class="dc-totals">
+    <div class="dc-total ${st.pending ? 'bad' : 'good'}"><div class="n">${st.pending}</div><div class="l">works NOT yet updated</div></div>
+    <div class="dc-total ${st.noPhoto ? 'warn' : 'good'}"><div class="n">${st.noPhoto}</div><div class="l">updated but NO photos</div></div>
+    <div class="dc-total good"><div class="n">${st.withPhoto}</div><div class="l">updated with photos</div></div>
+    <div class="dc-total"><div class="n">${st.updated}<span style="font-size:15px;font-weight:600;color:var(--text-secondary)"> / ${st.assigned}</span></div><div class="l">active works updated</div></div>
+  </div>`;
+  const rows = st.rows.filter(r=> r.assigned > 0).sort((a,b)=> b.pend.length - a.pend.length || a.name.localeCompare(b.name));
+  h += rows.length ? rows.map(r=>{
+    const open = dcOpen.has(r.name);
+    return `<div class="dc-card"><button type="button" class="dc-head" data-dc-ea="${encodeURIComponent(r.name)}" aria-expanded="${open}">
+      <span class="dc-name">${esc(r.name)}</span>
+      <span class="dc-chip ${r.pend.length ? 'bad' : 'ok'}">🔴 ${r.pend.length} pending</span>
+      <span class="dc-chip ${r.noPhoto.length ? 'warn' : 'ok'}">📷 ${r.noPhoto.length} no photos</span>
+      <span class="dc-chip ok">✅ ${r.upd.length} / ${r.assigned} updated</span>
+      <span aria-hidden="true">${open ? '▴' : '▾'}</span></button>
+      ${open ? `<div class="dc-detail"><h4>🔴 Not yet updated (${r.pend.length})</h4>${dcListHtml(r.pend)}<h4>⚠️ Updated but no photos (${r.noPhoto.length})</h4>${dcListHtml(r.noPhoto)}<h4>✅ Updated with photos (${r.withPhoto.length})</h4>${dcListHtml(r.withPhoto)}</div>` : ''}
+    </div>`;
+  }).join('') : '<div class="section-note">No Engineering Assistant has active works assigned yet.</div>';
+  // 7-day grid ending today
+  const days = []; for (let i = 6; i >= 0; i--) days.push(dcShift(today, -i));
+  const stats = days.map(d=> dcDayStats(d));
+  const names = rows.map(r=> r.name);
+  h += `<h3 style="margin:18px 0 6px;font-size:15px;">Last 7 days — updated / assigned <span style="font-weight:400;color:var(--text-secondary);font-size:12.5px;">(📷 = with photos; tap a day to open it)</span></h3>
+    <div class="dc-scroll"><table class="dc-matrix"><thead><tr><th>EA</th>${days.map(d=>`<th class="${d===dcDate?'sel':''}">${esc(new Date(d+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}))}</th>`).join('')}</tr></thead><tbody>
+    ${names.map(n=>`<tr><td>${esc(n)}</td>${stats.map((s,i)=>{ const r = s.rows.find(x=>x.name===n); const pct = r.assigned ? r.upd.length / r.assigned : 0;
+      const cls = !r.assigned ? 'c-none' : pct >= 0.8 ? 'c-good' : pct >= 0.4 ? 'c-mid' : 'c-bad';
+      return `<td class="cell ${cls} ${days[i]===dcDate?'sel':''}" data-dc-day="${days[i]}">${r.upd.length}/${r.assigned}<small>📷 ${r.withPhoto.length}</small></td>`; }).join('')}</tr>`).join('')}
+    <tr><td>All EAs</td>${stats.map((s,i)=>`<td class="cell ${days[i]===dcDate?'sel':''}" data-dc-day="${days[i]}"><b>${s.updated}/${s.assigned}</b><small>📷 ${s.withPhoto}</small></td>`).join('')}</tr>
+    </tbody></table></div>`;
+  body.innerHTML = h;
+}
+(function wireDailyCompliance(){
+  const $ = id => document.getElementById(id);
+  $('dcPrev').addEventListener('click', ()=>{ dcDate = dcShift(dcDate, -1); renderDailyCompliance(); });
+  $('dcNext').addEventListener('click', ()=>{ if (dcDate < todayStr()){ dcDate = dcShift(dcDate, 1); renderDailyCompliance(); } });
+  $('dcToday').addEventListener('click', ()=>{ dcDate = todayStr(); renderDailyCompliance(); });
+  $('dcDate').addEventListener('change', e=>{ if (e.target.value){ dcDate = e.target.value > todayStr() ? todayStr() : e.target.value; renderDailyCompliance(); } });
+  $('dcBody').addEventListener('click', e=>{
+    const head = e.target.closest('[data-dc-ea]');
+    if (head){ const n = decodeURIComponent(head.dataset.dcEa); dcOpen.has(n) ? dcOpen.delete(n) : dcOpen.add(n); return renderDailyCompliance(); }
+    const cell = e.target.closest('[data-dc-day]');
+    if (cell){ dcDate = cell.dataset.dcDay; renderDailyCompliance(); }
+  });
+  window.__dcReady = true;
+  renderDailyCompliance();
+})();
 
 // ===================== Public "Site photos & remarks" page =====================
 // Opened by a link ending in #photos (e.g. https://…/ICC-dashboard-/#photos). Read-only, no login: it lists the
