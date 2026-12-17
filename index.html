@@ -560,6 +560,23 @@
       border-radius:12px; padding:20px;
     }
   }
+
+  /* ---- site photos on updates ---- */
+  .photo-add-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:6px 0 4px; }
+  .photo-add-row button{ padding:7px 12px; border-radius:7px; border:1px solid var(--border); background:var(--surface-1); font-size:12.5px; cursor:pointer; }
+  .photo-add-row button:disabled{ opacity:.5; cursor:default; }
+  .photo-hint{ font-size:11.5px; color:var(--text-secondary); }
+  .photo-hint.warn{ color:#9a5b00; }
+  .photo-hint.ok{ color:var(--good); font-weight:600; }
+  .photo-hint.err{ color:var(--critical); font-weight:600; }
+  .photo-strip{ display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .photo-thumb{ width:76px; height:76px; object-fit:cover; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; background:var(--gridline); }
+  .photo-thumb.photo-missing{ opacity:.35; cursor:default; }
+  .photo-pending{ position:relative; display:inline-block; }
+  .photo-pending .photo-x{ position:absolute; top:-6px; right:-6px; width:20px; height:20px; border-radius:50%; border:none; background:var(--critical); color:#fff; font-size:12px; line-height:20px; padding:0; cursor:pointer; }
+  #photoLightbox{ position:fixed; inset:0; background:rgba(0,0,0,.86); z-index:9999; display:none; align-items:center; justify-content:center; padding:16px; cursor:zoom-out; }
+  #photoLightbox.open{ display:flex; }
+  #photoLightbox img{ max-width:100%; max-height:100%; border-radius:6px; }
 </style>
 </head>
 <body>
@@ -893,6 +910,12 @@
           <div class="worklog-card">
             <h4>📝 Update current work details (Today)</h4>
             <textarea id="edTodayNote" rows="2" placeholder="What was done on this work today?"></textarea>
+            <div class="photo-add-row">
+              <button type="button" id="btnPickPhotos">📷 Add site photos</button>
+              <input type="file" id="edTodayPhotos" accept="image/*" multiple style="display:none;">
+              <span class="photo-hint" id="photoHint">Add at least 2 photos of the work (up to 4).</span>
+            </div>
+            <div class="photo-strip" id="photoPendingStrip"></div>
             <div class="edit-actions">
               <button type="button" id="btnAddTodayNote">➕ Add today's update</button>
             </div>
@@ -1354,6 +1377,108 @@ function styleForTarget(status){ return TARGET_STATUS_STYLE[status] || {bg:'var(
 let workLog = [];
 function todayStr(){ return new Date().toLocaleDateString('en-CA'); } // YYYY-MM-DD, locale-stable
 function makeLogId(){ return 'L' + Date.now() + Math.random().toString(36).slice(2,8); }
+
+// ---------- Site photos attached to a "Today's update" ----------
+// Photos are shrunk in the browser (max 1280px, JPEG, ~200 KB) and each is stored as its own
+// entry in the Cloudflare Worker's KV (POST/GET <SYNC_ENDPOINT>photo/<id>) — NOT inside the shared
+// state blob, which would bloat every sync. A work-log entry only carries the photo ids
+// (entry.photos = ['ph...','ph...']), so the existing additive log merge needs no change.
+const PHOTO_MAX = 4, PHOTO_RECOMMENDED = 2;
+const photoCache = {};     // id -> dataUrl, so photos just uploaded from this tab show instantly
+let pendingPhotos = [];    // [{id, dataUrl}] chosen in the Edit form but not yet saved with an update
+function safePhotoId(id){ return String(id).replace(/[^A-Za-z0-9_-]/g,''); }
+function makePhotoId(){ return 'ph' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function photoUrl(id){ const sid = safePhotoId(id); return photoCache[sid] || (SYNC_ENDPOINT + 'photo/' + sid); }
+
+function compressImage(file){
+  return new Promise((resolve, reject)=>{
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = ()=>{
+      URL.revokeObjectURL(url);
+      const MAXDIM = 1280;
+      const scale = Math.min(1, MAXDIM / Math.max(img.naturalWidth, img.naturalHeight));
+      const w = Math.max(1, Math.round(img.naturalWidth * scale));
+      const h = Math.max(1, Math.round(img.naturalHeight * scale));
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      let q = 0.72, out = c.toDataURL('image/jpeg', q);
+      while (out.length > 260000 && q > 0.4){ q -= 0.08; out = c.toDataURL('image/jpeg', q); }
+      // Very detailed photos can still be large at the lowest quality — shrink the pixels too.
+      let cw = w, ch = h;
+      while (out.length > 260000 && cw > 640){
+        cw = Math.round(cw * 0.8); ch = Math.round(ch * 0.8);
+        c.width = cw; c.height = ch;
+        c.getContext('2d').drawImage(img, 0, 0, cw, ch);
+        out = c.toDataURL('image/jpeg', 0.6);
+      }
+      resolve(out);
+    };
+    img.onerror = ()=>{ URL.revokeObjectURL(url); reject(new Error('unreadable image')); };
+    img.src = url;
+  });
+}
+
+async function uploadPhoto(id, dataUrl){
+  for (let attempt = 0; attempt < 3; attempt++){
+    try{
+      const res = await fetch(SYNC_ENDPOINT + 'photo/' + id, { method:'POST', headers:{'Content-Type':'text/plain'}, body: dataUrl });
+      if (res.ok) return true;
+    } catch(e){ /* retry */ }
+    await new Promise(r=>setTimeout(r, 600 * (attempt+1)));
+  }
+  return false;
+}
+
+function setPhotoHint(text, cls){
+  const el = document.getElementById('photoHint');
+  if (!el) return;
+  el.textContent = text; el.className = 'photo-hint' + (cls ? ' ' + cls : '');
+}
+
+function renderPendingPhotos(){
+  const strip = document.getElementById('photoPendingStrip');
+  if (!strip) return;
+  strip.innerHTML = pendingPhotos.map(p=>
+    `<span class="photo-pending"><img class="photo-thumb" alt="Selected photo" src="${p.dataUrl}"><button type="button" class="photo-x" data-photo-remove="${p.id}" aria-label="Remove photo">×</button></span>`).join('');
+  strip.querySelectorAll('[data-photo-remove]').forEach(b=> b.addEventListener('click', ()=>{
+    pendingPhotos = pendingPhotos.filter(p=>p.id!==b.dataset.photoRemove);
+    renderPendingPhotos();
+  }));
+  strip.querySelectorAll('img.photo-thumb').forEach(img=> img.addEventListener('click', ()=> openPhotoLightbox(img.src)));
+  const n = pendingPhotos.length;
+  if (n === 0) setPhotoHint(`Add at least ${PHOTO_RECOMMENDED} photos of the work (up to ${PHOTO_MAX}).`);
+  else if (n < PHOTO_RECOMMENDED) setPhotoHint(`${n} photo added — please add at least ${PHOTO_RECOMMENDED - n} more (${PHOTO_RECOMMENDED} recommended).`, 'warn');
+  else setPhotoHint(`✓ ${n} photos ready` + (n < PHOTO_MAX ? ` (you can add ${PHOTO_MAX - n} more)` : ''), 'ok');
+  const pick = document.getElementById('btnPickPhotos');
+  if (pick) pick.disabled = n >= PHOTO_MAX;
+}
+
+function clearPendingPhotos(){ pendingPhotos = []; renderPendingPhotos(); }
+
+function photoStripHtml(l){
+  if (!l || !Array.isArray(l.photos) || !l.photos.length) return '';
+  return `<div class="photo-strip">${l.photos.map(id=>`<img class="photo-thumb" loading="lazy" alt="Site photo" src="${photoUrl(id)}">`).join('')}</div>`;
+}
+function wirePhotoThumbs(root){
+  if (!root) return;
+  root.querySelectorAll('.photo-strip img.photo-thumb').forEach(img=>{
+    img.addEventListener('click', e=>{ e.stopPropagation(); if (!img.classList.contains('photo-missing')) openPhotoLightbox(img.src); });
+    img.addEventListener('error', ()=>{ img.classList.add('photo-missing'); img.title = 'Photo not available'; });
+  });
+}
+function openPhotoLightbox(src){
+  let box = document.getElementById('photoLightbox');
+  if (!box){
+    box = document.createElement('div'); box.id = 'photoLightbox';
+    box.innerHTML = '<img alt="Site photo">';
+    box.addEventListener('click', ()=> box.classList.remove('open'));
+    document.addEventListener('keydown', e=>{ if (e.key === 'Escape') box.classList.remove('open'); });
+    document.body.appendChild(box);
+  }
+  box.querySelector('img').src = src;
+  box.classList.add('open');
+}
 
 // ---------- Amount parsing + payment-based physical progress ----------
 // Progress % is calculated from real money, not from status text: cumulative payment made
@@ -1890,7 +2015,9 @@ function renderReports(){
         <div class="report-row" data-daylog-id="${l.id}">
           <div class="t">${l.label}</div>
           <div class="m">${l.area?l.area+' &middot; ':''}${l.type==='payment' ? '💰 Payment added: <b>'+formatINR(parseAmount(l.amount))+'</b>' : '📝 '+(l.note||'').replace(/</g,'&lt;')}</div>
+          ${photoStripHtml(l)}
         </div>`).join('');
+      wirePhotoThumbs(body);
       document.querySelectorAll('#reportBody [data-daylog-id]').forEach(el=>{
         const l = workLog.find(x=>x.id===el.dataset.daylogId);
         if (!l) return;
@@ -2960,8 +3087,9 @@ function renderEditWorklogUI(it){
   const key = itemKey(it);
   const entries = workLog.filter(l=>l.key===key).sort((a,b)=> b.ts - a.ts);
   document.getElementById('edActivityList').innerHTML = entries.length
-    ? entries.map(l=>`<div class="worklog-activity-row"><span class="d">${l.date}</span> — ${l.type==='payment' ? `💰 Payment added: <b>${formatINR(parseAmount(l.amount))}</b>` : `📝 ${(l.note||'').replace(/</g,'&lt;')}`}</div>`).join('')
+    ? entries.map(l=>`<div class="worklog-activity-row"><span class="d">${l.date}</span> — ${l.type==='payment' ? `💰 Payment added: <b>${formatINR(parseAmount(l.amount))}</b>` : `📝 ${(l.note||'').replace(/</g,'&lt;')}`}${photoStripHtml(l)}</div>`).join('')
     : '<div class="worklog-empty">No dated updates logged for this work yet.</div>';
+  wirePhotoThumbs(document.getElementById('edActivityList'));
 }
 
 document.getElementById('editSelect').addEventListener('change', e=>{
@@ -2986,19 +3114,57 @@ document.getElementById('editSelect').addEventListener('change', e=>{
   document.getElementById('edEstWrap').style.display = (it.source==='Area Tracker') ? '' : 'none';
   document.getElementById('edPaymentAmount').value = '';
   document.getElementById('edTodayNote').value = '';
+  clearPendingPhotos();
   renderEditWorklogUI(it);
   document.getElementById('editForm').style.display = '';
   document.getElementById('editPreview').style.display = 'none';
 });
 
-document.getElementById('btnAddTodayNote').addEventListener('click', ()=>{
+document.getElementById('btnPickPhotos').addEventListener('click', ()=>{
+  if (pendingPhotos.length >= PHOTO_MAX) return;
+  document.getElementById('edTodayPhotos').click();
+});
+document.getElementById('edTodayPhotos').addEventListener('change', async e=>{
+  const files = Array.from(e.target.files || []);
+  e.target.value = '';
+  const room = PHOTO_MAX - pendingPhotos.length;
+  if (files.length > room) setPhotoHint(`Only ${PHOTO_MAX} photos are allowed per update — extra photos were skipped.`, 'warn');
+  let failed = 0;
+  for (const f of files.slice(0, room)){
+    if (!/^image\//.test(f.type)){ failed++; continue; }
+    try{ pendingPhotos.push({ id: makePhotoId(), dataUrl: await compressImage(f) }); }
+    catch(err){ failed++; }
+  }
+  const skippedMsg = files.length > room ? document.getElementById('photoHint').textContent : '';
+  renderPendingPhotos();
+  if (failed) setPhotoHint(`${failed} file(s) could not be read as an image and were skipped.`, 'err');
+  else if (skippedMsg) setPhotoHint(skippedMsg, 'warn');
+});
+
+document.getElementById('btnAddTodayNote').addEventListener('click', async ()=>{
   if (editSelIdx===null) return;
-  const note = document.getElementById('edTodayNote').value.trim();
-  if (!note){ alert('Type a note before adding it.'); return; }
+  const noteEl = document.getElementById('edTodayNote');
+  const note = noteEl.value.trim();
+  const photos = pendingPhotos.slice();
+  if (!note && !photos.length){ alert('Type a note or add at least one photo before adding the update.'); return; }
   const it = allItems[editSelIdx];
-  const entry = { id: makeLogId(), key: itemKey(it), label: editItemLabel(it), area: it.area||'', date: todayStr(), ts: Date.now(), type:'note', note };
+  const btn = document.getElementById('btnAddTodayNote');
+  if (photos.length){
+    btn.disabled = true;
+    setPhotoHint(`Uploading ${photos.length} photo(s)…`);
+    const results = await Promise.all(photos.map(p=> uploadPhoto(p.id, p.dataUrl)));
+    btn.disabled = false;
+    if (results.some(ok=>!ok)){
+      setPhotoHint('Photo upload failed — check the network and tap "Add today\'s update" again. Nothing was saved.', 'err');
+      return;
+    }
+    photos.forEach(p=>{ photoCache[p.id] = p.dataUrl; });
+  }
+  const entry = { id: makeLogId(), key: itemKey(it), label: editItemLabel(it), area: it.area||'', date: todayStr(), ts: Date.now(), type:'note', note: note || '(photo update)' };
+  if (photos.length) entry.photos = photos.map(p=>p.id);
   workLog.push(entry);
-  document.getElementById('edTodayNote').value = '';
+  noteEl.value = '';
+  clearPendingPhotos();
   renderEditWorklogUI(it);
   recomputeDerived();
   pushWorkLogEntry(entry);
@@ -3019,6 +3185,7 @@ document.getElementById('btnAddPayment').addEventListener('click', ()=>{
 });
 
 document.getElementById('btnCancel').addEventListener('click', ()=>{
+  clearPendingPhotos();
   document.getElementById('editForm').style.display = 'none';
   document.getElementById('editPreview').style.display = 'none';
   editSelIdx = null;
@@ -3283,8 +3450,9 @@ function getReportExportData(){
       l.date, l.label || '', l.area || '',
       l.type==='payment' ? 'Payment' : 'Note',
       l.type==='payment' ? formatINR(parseAmount(l.amount)) : (l.note||''),
+      (l.photos && l.photos.length) ? String(l.photos.length) : '',
     ]);
-    return { title:`ICC Srikakulam — Day-wise Work Log — ${dayLabel(daylogDate)}`, filename:`ICC_Daywise_Work_Log_${daylogDate}`, headers:['Date','Work Item','Area','Type','Details'], rows };
+    return { title:`ICC Srikakulam — Day-wise Work Log — ${dayLabel(daylogDate)}`, filename:`ICC_Daywise_Work_Log_${daylogDate}`, headers:['Date','Work Item','Area','Type','Details','Photos'], rows };
   }
   if (activeReportTab === 'daily'){
     const items = allItems.filter(it=>it.status_cat==='In Progress');
