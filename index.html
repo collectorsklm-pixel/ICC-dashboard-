@@ -577,6 +577,54 @@
   #photoLightbox{ position:fixed; inset:0; background:rgba(0,0,0,.86); z-index:9999; display:none; align-items:center; justify-content:center; padding:16px; cursor:zoom-out; }
   #photoLightbox.open{ display:flex; }
   #photoLightbox img{ max-width:100%; max-height:100%; border-radius:6px; }
+
+  /* ===== Engineering Assistant portal (Today tab) — phone-first ===== */
+  .ea-portal{ margin-bottom:18px; }
+  .ea-portal *{ box-sizing:border-box; }
+  .ea-login, .ea-works-head{ background:var(--surface-1); border:1px solid var(--border); border-radius:14px; padding:16px; }
+  .ea-login h2{ margin:0 0 4px; font-size:18px; }
+  .ea-login .ea-lead{ font-size:13px; color:var(--text-secondary); margin:0 0 12px; }
+  .ea-login label{ display:block; font-size:13px; font-weight:600; margin:10px 0 4px; }
+  .ea-portal select, .ea-portal input[type=password], .ea-portal input[type=text], .ea-portal textarea{
+    width:100%; font-size:16px; padding:12px; border:1px solid var(--baseline); border-radius:10px; background:#fff; font-family:inherit; }
+  .ea-portal input[type=password]{ letter-spacing:6px; text-align:center; font-size:20px; }
+  .ea-btn{ width:100%; min-height:50px; margin-top:12px; font-size:16px; font-weight:700; border-radius:12px; border:0; cursor:pointer; background:var(--series-1); color:#fff; }
+  .ea-btn:disabled{ opacity:.55; cursor:default; }
+  .ea-btn.secondary{ background:var(--surface-1); color:var(--text-primary); border:1px solid var(--baseline); font-weight:600; min-height:44px; }
+  .ea-msg{ font-size:13px; margin-top:10px; min-height:18px; }
+  .ea-msg.err{ color:var(--critical); font-weight:600; } .ea-msg.ok{ color:var(--good); font-weight:600; }
+  .ea-collector{ margin-top:14px; border-top:1px dashed var(--baseline); padding-top:10px; font-size:13px; }
+  .ea-collector summary{ cursor:pointer; color:var(--text-secondary); padding:6px 0; }
+  .ea-works-head .ea-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+  .ea-hello{ font-size:19px; font-weight:700; } .ea-sub{ font-size:12.5px; color:var(--text-secondary); margin-top:2px; }
+  .ea-logout{ border:1px solid var(--baseline); background:var(--surface-1); border-radius:10px; padding:9px 12px; font-size:13px; cursor:pointer; min-height:40px; }
+  .ea-progress{ margin-top:12px; font-size:14px; }
+  .ea-progress .stat-bar{ margin-top:6px; height:10px; }
+  .ea-alert{ margin-top:12px; padding:10px 12px; border-radius:10px; font-size:14px; font-weight:600; }
+  .ea-alert.todo{ background:var(--critical-bg); color:#8a1f1f; } .ea-alert.all{ background:var(--good-bg); color:#0a6a0a; }
+  .ea-flash{ margin-top:10px; padding:10px 12px; border-radius:10px; background:var(--good-bg); color:#0a6a0a; font-weight:600; font-size:14px; }
+  .ea-list{ margin-top:14px; }
+  .ea-card{ background:var(--surface-1); border:1px solid var(--border); border-left-width:6px; border-radius:12px; margin-bottom:10px; overflow:hidden; }
+  .ea-card.todo{ border-left-color:var(--critical); } .ea-card.done{ border-left-color:var(--good); }
+  .ea-card-top{ display:flex; align-items:center; gap:10px; width:100%; min-height:62px; padding:12px 14px; background:none; border:0; text-align:left; font:inherit; cursor:pointer; color:inherit; }
+  .ea-ctext{ flex:1; min-width:0; } .ea-ctitle{ font-size:15px; font-weight:600; line-height:1.3; word-break:break-word; } .ea-carea{ font-size:12px; color:var(--text-secondary); margin-top:2px; }
+  .ea-chip{ flex:none; font-size:12px; font-weight:700; padding:5px 9px; border-radius:999px; white-space:nowrap; }
+  .ea-chip.todo{ background:var(--critical-bg); color:#8a1f1f; } .ea-chip.done{ background:var(--good-bg); color:#0a6a0a; }
+  .ea-form{ padding:4px 14px 16px; border-top:1px solid var(--border); }
+  .ea-form textarea{ min-height:84px; margin-top:12px; }
+  .ea-cam{ width:100%; min-height:56px; margin-top:12px; font-size:17px; font-weight:700; border-radius:12px; border:2px dashed var(--series-1); background:#eef5fd; color:var(--series-1); cursor:pointer; }
+  .ea-cam:disabled{ opacity:.5; }
+  .ea-phint{ font-size:13px; margin-top:8px; color:var(--text-secondary); } .ea-phint.warn{ color:#9a5b00; font-weight:600; } .ea-phint.ok{ color:var(--good); font-weight:600; } .ea-phint.err{ color:var(--critical); font-weight:600; }
+  .ea-thumbs{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:10px; }
+  .ea-thumbs .photo-pending{ position:relative; display:block; }
+  .ea-thumbs img{ width:100%; aspect-ratio:4/3; height:auto; object-fit:cover; border-radius:10px; border:1px solid var(--border); }
+  .ea-thumbs .photo-x{ width:32px; height:32px; font-size:20px; }
+  .ea-earlier{ margin-top:12px; font-size:13px; color:var(--text-secondary); }
+  .ea-earlier .e-note{ background:var(--gridline); border-radius:8px; padding:8px 10px; margin-top:6px; color:var(--text-primary); }
+  .ea-toggle-summary{ margin-top:6px; }
+  .ea-done-group summary{ cursor:pointer; padding:10px 2px; font-size:14px; color:var(--text-secondary); }
+  body.ea-mode .collector-view{ display:none; }
+  @media (min-width:900px){ .ea-portal{ max-width:720px; } }
 </style>
 </head>
 <body>
@@ -591,13 +639,15 @@
   </header>
 
   <div class="app-tab active" id="tabToday">
-  <section class="detail-section">
+  <section class="detail-section ea-portal" id="eaPortal" aria-live="polite"></section>
+
+  <section class="detail-section collector-view">
     <h2 class="sectiontitle">🧑‍💼 Engineering Assistant-wise updates today</h2>
     <p class="section-note" id="eaUnassignedNote"></p>
     <div class="dept-grid" id="eaTileGrid"></div>
   </section>
 
-  <section class="detail-section">
+  <section class="detail-section collector-view">
     <h2 class="sectiontitle">📈 Daily site activity</h2>
     <div class="card">
       <div class="activity-today-row">
@@ -608,7 +658,7 @@
     </div>
   </section>
 
-  <section class="detail-section">
+  <section class="detail-section collector-view">
     <h2 class="sectiontitle">🧑‍🔧 Contractor-wise activity today <span class="count" id="contractorActivityCount"></span></h2>
     <div class="card">
       <div id="contractorActivityChart" class="contractor-chart-list"></div>
@@ -1904,6 +1954,7 @@ function eaActivitySummary(){
   return { rows, unassignedCount };
 }
 function renderEaTiles(){
+  if (window.__eaPortalReady) renderEaPortal();
   const wrap = document.getElementById('eaTileGrid');
   if (!wrap) return;
   const { rows, unassignedCount } = eaActivitySummary();
@@ -3140,6 +3191,344 @@ document.getElementById('edTodayPhotos').addEventListener('change', async e=>{
   if (failed) setPhotoHint(`${failed} file(s) could not be read as an image and were skipped.`, 'err');
   else if (skippedMsg) setPhotoHint(skippedMsg, 'warn');
 });
+
+
+// ===================== Engineering Assistant portal (Today tab) =====================
+// An EA picks their name and enters a 4-digit PIN (checked by the Worker's /ea-auth route — a soft gate,
+// the shared sync endpoint itself is unchanged), then sees only the works assigned to them, with today's
+// update status per work. Each work opens a phone-friendly form: a note + photos taken LIVE with the camera
+// (<input capture="environment">, one shot per tap, 2 expected / 4 max). Submitting saves a normal work-log
+// entry (same shape the Edit form writes, plus a "by" field) and uploads the photos through uploadPhoto().
+const EA_LS_KEY = 'icc_ea_user';
+const EA_PHOTO_MAX_AGE_MS = 30 * 60 * 1000; // a "camera" file older than this is treated as a gallery photo
+let eaUser = null;
+try{ eaUser = localStorage.getItem(EA_LS_KEY) || null; }catch(e){}
+const eaDraft = {};      // itemKey -> note text (kept across re-renders)
+const eaPending = {};    // itemKey -> [{id, dataUrl}]
+const eaWarned = {};     // itemKey -> true once the "only N photos" warning was shown
+let eaOpenKey = null, eaBusy = false, eaShowSummary = false, eaFlash = '', eaFlashTimer = null;
+let eaSig = '', eaLoginMode = 'pick'; // eaLoginMode: pick | login | setup
+
+async function eaAuth(payload){
+  try{
+    const res = await fetch(SYNC_ENDPOINT + 'ea-auth', { method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify(payload) });
+    const data = await res.json().catch(()=>({}));
+    data.httpStatus = res.status;
+    return data;
+  }catch(e){ return { ok:false, network:true }; }
+}
+function eaItemsFor(name){ return allItems.filter(it=> (it.assigned_ea||'')===name); }
+function eaIsDone(it){ return it.status_cat === 'Completed'; }
+function eaTodayEntries(it){ const k = itemKey(it), t = todayStr(); return workLog.filter(l=> l.key===k && l.date===t); }
+function eaNameOptions(selected){
+  return '<option value="">— Select your name —</option>' + eaNamesLive().map(n=>`<option value="${esc(n)}"${n===selected?' selected':''}>${esc(n)}</option>`).join('');
+}
+
+function renderEaPortal(force){
+  const root = document.getElementById('eaPortal');
+  if (!root) return;
+  document.body.classList.toggle('ea-mode', !!eaUser && !eaShowSummary);
+  if (!eaUser){
+    if (root.dataset.mode === 'login'){
+      // already showing the login form: don't wipe a half-typed PIN — just refresh the name list if it changed
+      const sel = document.getElementById('eaLoginName');
+      const names = eaNamesLive().join('|');
+      if (sel && sel.dataset.names !== names){ const v = sel.value; sel.innerHTML = eaNameOptions(v); sel.dataset.names = names; }
+      return;
+    }
+    root.dataset.mode = 'login';
+    eaSig = '';
+    root.innerHTML = eaLoginHtml();
+    return;
+  }
+  if (eaBusy && !force) return;
+  // work list view: rebuild only when something visible actually changed (so typing isn't interrupted by background sync)
+  const items = eaItemsFor(eaUser);
+  const sig = [eaUser, eaOpenKey, eaShowSummary, eaFlash, todayStr(),
+    items.map(it=> itemKey(it)+':'+eaTodayEntries(it).length+':'+(eaPending[itemKey(it)]||[]).length+':'+it.status_cat).join(',')].join('#');
+  if (!force && root.dataset.mode === 'works' && sig === eaSig) return;
+  const openTa = root.querySelector('.ea-note');
+  if (openTa && eaOpenKey) eaDraft[eaOpenKey] = openTa.value;
+  eaSig = sig; root.dataset.mode = 'works';
+  root.innerHTML = eaWorksHtml(items);
+  const ta = root.querySelector('.ea-note');
+  if (ta && eaOpenKey) ta.value = eaDraft[eaOpenKey] || '';
+  root.querySelectorAll('.ea-earlier img.photo-thumb, .ea-thumbs img').forEach(img=> img.addEventListener('click', ()=> openPhotoLightbox(img.src)));
+  root.querySelectorAll('.ea-earlier .photo-strip img.photo-thumb').forEach(img=> img.addEventListener('error', ()=> img.classList.add('photo-missing')));
+  if (eaOpenKey) updateEaPhotoHint(eaOpenKey);
+}
+
+function eaLoginHtml(){
+  const names = eaNamesLive().join('|');
+  return `<div class="ea-login">
+    <h2>👷 Engineering Assistant login</h2>
+    <p class="ea-lead">Log in to see the works assigned to you and send today's update with site photos.</p>
+    <label for="eaLoginName">Your name</label>
+    <select id="eaLoginName" data-names="${esc(names)}">${eaNameOptions('')}</select>
+    <div id="eaPinBlock" style="display:none;">
+      <label for="eaPin" id="eaPinLabel">4-digit PIN</label>
+      <input id="eaPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••">
+      <div id="eaPin2Wrap" style="display:none;">
+        <label for="eaPin2">Type the PIN again</label>
+        <input id="eaPin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••">
+      </div>
+    </div>
+    <button type="button" class="ea-btn" id="eaLoginBtn" disabled>Log in</button>
+    <div class="ea-msg" id="eaLoginMsg"></div>
+    <details class="ea-collector" id="eaCollector">
+      <summary>Collector tools — forgot a PIN?</summary>
+      <div id="eaCollectorBody"><div class="ea-msg">Loading…</div></div>
+    </details>
+  </div>`;
+}
+
+function eaWorksHtml(items){
+  const active = items.filter(it=> !eaIsDone(it));
+  const done = items.filter(it=> eaIsDone(it));
+  const updated = active.filter(it=> eaTodayEntries(it).length);
+  const pending = active.filter(it=> !eaTodayEntries(it).length);
+  const pct = active.length ? Math.round(100 * updated.length / active.length) : 0;
+  const barColor = pct >= 80 ? 'var(--good)' : pct >= 40 ? 'var(--warning)' : 'var(--critical)';
+  const ordered = pending.concat(updated);
+  const dateLbl = new Date().toLocaleDateString('en-IN', { weekday:'long', day:'numeric', month:'short', year:'numeric' });
+  let h = `<div class="ea-works-head">
+    <div class="ea-top"><div><div class="ea-hello">👷 Hello, ${esc(eaUser)}</div><div class="ea-sub">${esc(dateLbl)}</div></div>
+      <button type="button" class="ea-logout" id="eaLogoutBtn">Log out</button></div>`;
+  if (!items.length){
+    h += `<div class="ea-alert todo">No works are assigned to you yet. Ask the Collector's office to assign works to "${esc(eaUser)}" (Progress → Manage Work Items → Edit).</div>`;
+  } else {
+    h += `<div class="ea-progress"><b>${updated.length} of ${active.length}</b> active work${active.length===1?'':'s'} updated today
+      <div class="stat-bar"><div class="stat-bar-fill" style="width:${pct}%;background:${barColor};"></div></div></div>`;
+    h += pending.length
+      ? `<div class="ea-alert todo">🔴 ${pending.length} work${pending.length===1?'':'s'} still need today's update with photos.</div>`
+      : `<div class="ea-alert all">✅ All your active works have today's update. Thank you!</div>`;
+  }
+  if (eaFlash) h += `<div class="ea-flash">${esc(eaFlash)}</div>`;
+  h += `<button type="button" class="ea-btn secondary ea-toggle-summary" id="eaSummaryBtn">${eaShowSummary ? '👷 Back to my works only' : '📊 Show full dashboard summary'}</button></div>`;
+  h += `<div class="ea-list">${ordered.map(eaCardHtml).join('')}</div>`;
+  if (done.length) h += `<details class="ea-done-group"><summary>✔ ${done.length} completed work${done.length===1?'':'s'} assigned to you (no update needed)</summary>${done.map(it=>`<div class="ea-card done"><div class="ea-card-top" style="cursor:default;"><div class="ea-ctext"><div class="ea-ctitle">${esc(it.item)}</div><div class="ea-carea">${esc(it.area||'')}</div></div><span class="ea-chip done">Completed</span></div></div>`).join('')}</details>`;
+  return h;
+}
+
+function eaCardHtml(it){
+  const k = itemKey(it), entries = eaTodayEntries(it);
+  const isDone = entries.length > 0, open = eaOpenKey === k;
+  const photoCount = entries.reduce((n,l)=> n + (Array.isArray(l.photos) ? l.photos.length : 0), 0);
+  const chip = isDone ? `<span class="ea-chip done">✅ Updated${photoCount ? ' · '+photoCount+' 📷' : ' · no photos'}</span>` : `<span class="ea-chip todo">🔴 Update needed</span>`;
+  let h = `<div class="ea-card ${isDone?'done':'todo'}" data-k="${encodeURIComponent(k)}">
+    <button type="button" class="ea-card-top" data-ea-open="${encodeURIComponent(k)}" aria-expanded="${open}">
+      <span class="ea-ctext"><span class="ea-ctitle">${esc(it.item)}</span>${it.area?`<span class="ea-carea" style="display:block;">${esc(it.area)}</span>`:''}</span>${chip}
+    </button>`;
+  if (open){
+    const pend = eaPending[k] || [];
+    h += `<div class="ea-form">`;
+    if (entries.length){
+      h += `<div class="ea-earlier">Already sent today:${entries.map(l=>`<div class="e-note">${esc(l.note||'')}${photoStripHtml(l)}</div>`).join('')}</div>`;
+    }
+    h += `<textarea class="ea-note" rows="3" placeholder="What was done on this work today?"></textarea>
+      <button type="button" class="ea-cam" data-ea-cam ${pend.length>=PHOTO_MAX?'disabled':''}>📷 Take photo</button>
+      <input type="file" class="ea-file" accept="image/*" capture="environment" style="display:none;">
+      <div class="ea-phint" id="eaPhotoHint"></div>
+      <div class="ea-thumbs">${pend.map(p=>`<span class="photo-pending"><img alt="Photo" src="${p.dataUrl}"><button type="button" class="photo-x" data-ea-rm="${p.id}" aria-label="Remove photo">×</button></span>`).join('')}</div>
+      <button type="button" class="ea-btn" data-ea-submit>✅ Submit today's update</button>
+      <div class="ea-msg" id="eaFormMsg"></div>
+    </div>`;
+  }
+  return h + '</div>';
+}
+
+function updateEaPhotoHint(k, text, cls){
+  const el = document.getElementById('eaPhotoHint');
+  if (!el) return;
+  const n = (eaPending[k]||[]).length;
+  if (text){ el.textContent = text; el.className = 'ea-phint' + (cls?' '+cls:''); return; }
+  if (n === 0) { el.textContent = `Take at least ${PHOTO_RECOMMENDED} photos of the work (up to ${PHOTO_MAX}). Photos must be taken now with the camera.`; el.className = 'ea-phint'; }
+  else if (n < PHOTO_RECOMMENDED){ el.textContent = `${n} photo taken — take ${PHOTO_RECOMMENDED - n} more.`; el.className = 'ea-phint warn'; }
+  else { el.textContent = `✓ ${n} photos ready` + (n < PHOTO_MAX ? ` (up to ${PHOTO_MAX - n} more)` : ''); el.className = 'ea-phint ok'; }
+}
+function setEaFormMsg(text, cls){ const el = document.getElementById('eaFormMsg'); if (el){ el.textContent = text; el.className = 'ea-msg' + (cls?' '+cls:''); } }
+function setEaLoginMsg(text, cls){ const el = document.getElementById('eaLoginMsg'); if (el){ el.textContent = text; el.className = 'ea-msg' + (cls?' '+cls:''); } }
+
+function eaSetUser(name){
+  eaUser = name; eaOpenKey = null; eaShowSummary = false; eaFlash = '';
+  try{ localStorage.setItem(EA_LS_KEY, name); }catch(e){}
+  const root = document.getElementById('eaPortal'); root.dataset.mode = '';
+  renderEaPortal(true);
+  window.scrollTo({ top:0 });
+}
+function eaLogout(){
+  eaUser = null; eaOpenKey = null; eaShowSummary = false; eaLoginMode = 'pick';
+  try{ localStorage.removeItem(EA_LS_KEY); }catch(e){}
+  const root = document.getElementById('eaPortal'); root.dataset.mode = '';
+  renderEaPortal(true);
+}
+
+async function eaOnNameChange(){
+  const name = document.getElementById('eaLoginName').value;
+  const block = document.getElementById('eaPinBlock'), btn = document.getElementById('eaLoginBtn');
+  setEaLoginMsg('');
+  if (!name){ block.style.display = 'none'; btn.disabled = true; eaLoginMode = 'pick'; return; }
+  block.style.display = ''; btn.disabled = false;
+  const st = await eaAuth({ action:'status', name });
+  if (document.getElementById('eaLoginName').value !== name) return; // user changed again meanwhile
+  eaLoginMode = (st.ok && st.hasPin === false) ? 'setup' : 'login';
+  document.getElementById('eaPin2Wrap').style.display = eaLoginMode === 'setup' ? '' : 'none';
+  document.getElementById('eaPinLabel').textContent = eaLoginMode === 'setup' ? 'First time here — create a 4-digit PIN' : '4-digit PIN';
+  btn.textContent = eaLoginMode === 'setup' ? 'Create PIN & log in' : 'Log in';
+  if (st.network) setEaLoginMsg('Cannot reach the server — check your internet connection.', 'err');
+}
+async function eaDoLogin(){
+  const name = document.getElementById('eaLoginName').value;
+  const pin = document.getElementById('eaPin').value.trim();
+  const btn = document.getElementById('eaLoginBtn');
+  if (!name){ setEaLoginMsg('Select your name first.', 'err'); return; }
+  if (!/^[0-9]{4}$/.test(pin)){ setEaLoginMsg('Enter a 4-digit PIN.', 'err'); return; }
+  btn.disabled = true; setEaLoginMsg('Checking…');
+  let r;
+  if (eaLoginMode === 'setup'){
+    if (pin !== document.getElementById('eaPin2').value.trim()){ btn.disabled = false; setEaLoginMsg('The two PINs do not match.', 'err'); return; }
+    r = await eaAuth({ action:'setup', name, pin });
+  } else {
+    r = await eaAuth({ action:'login', name, pin });
+    if (r.needsSetup){ btn.disabled = false; await eaOnNameChange(); setEaLoginMsg('No PIN is set for you yet — create one below.', 'warn'); return; }
+  }
+  btn.disabled = false;
+  if (r.ok){ eaSetUser(name); return; }
+  if (r.network) setEaLoginMsg('Cannot reach the server — check your internet connection.', 'err');
+  else if (r.locked) setEaLoginMsg(`Too many wrong PINs. Try again in ${r.minutes} minute(s), or ask the Collector to reset your PIN.`, 'err');
+  else if (r.wrong) setEaLoginMsg(`Wrong PIN. ${r.left} attempt(s) left.`, 'err');
+  else setEaLoginMsg(r.error || 'Could not log in.', 'err');
+  document.getElementById('eaPin').value = '';
+}
+
+async function eaLoadCollectorTools(){
+  const body = document.getElementById('eaCollectorBody');
+  if (!body) return;
+  const st = await eaAuth({ action:'masterstatus' });
+  if (st.network){ body.innerHTML = '<div class="ea-msg err">Cannot reach the server.</div>'; return; }
+  if (!st.hasMaster){
+    body.innerHTML = `<div class="ea-msg">No Collector master PIN yet. The Collector should set one now (4 to 8 digits) — it is needed to reset an EA's forgotten PIN.</div>
+      <input type="password" id="eaMasterNew" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Master PIN">
+      <button type="button" class="ea-btn secondary" id="eaSetMasterBtn">Set master PIN</button><div class="ea-msg" id="eaCollMsg"></div>`;
+  } else {
+    body.innerHTML = `<label>EA to reset</label><select id="eaResetName">${eaNameOptions('')}</select>
+      <label>Collector master PIN</label><input type="password" id="eaMasterPin" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Master PIN">
+      <label>New 4-digit PIN for the EA</label><input type="password" id="eaResetPin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">
+      <button type="button" class="ea-btn secondary" id="eaResetBtn">Reset PIN</button><div class="ea-msg" id="eaCollMsg"></div>`;
+  }
+}
+function setEaCollMsg(t, c){ const el = document.getElementById('eaCollMsg'); if (el){ el.textContent = t; el.className = 'ea-msg' + (c?' '+c:''); } }
+
+async function eaHandleCamera(k, files){
+  const room = PHOTO_MAX - (eaPending[k]||[]).length;
+  if (room <= 0){ updateEaPhotoHint(k, `Maximum ${PHOTO_MAX} photos per update.`, 'warn'); return; }
+  const f = files[0];
+  if (!f) return;
+  if (!/^image\//.test(f.type)){ updateEaPhotoHint(k, 'That file is not an image.', 'err'); return; }
+  if (f.lastModified && (Date.now() - f.lastModified) > EA_PHOTO_MAX_AGE_MS){
+    updateEaPhotoHint(k, 'Please take a fresh photo with the camera — photos from the gallery are not accepted.', 'err'); return;
+  }
+  updateEaPhotoHint(k, 'Processing photo…');
+  try{
+    const dataUrl = await compressImage(f);
+    (eaPending[k] = eaPending[k] || []).push({ id: makePhotoId(), dataUrl });
+    const ta = document.querySelector('#eaPortal .ea-note'); if (ta) eaDraft[k] = ta.value;
+    renderEaPortal(true);
+  }catch(e){ updateEaPhotoHint(k, 'Could not read that photo — please try again.', 'err'); }
+}
+
+async function eaSubmit(k){
+  const it = allItems.find(x=> itemKey(x) === k);
+  if (!it || eaBusy) return;
+  const ta = document.querySelector('#eaPortal .ea-note');
+  const note = ((ta ? ta.value : eaDraft[k]) || '').trim();
+  eaDraft[k] = ta ? ta.value : (eaDraft[k] || '');
+  const photos = (eaPending[k] || []).slice();
+  if (!note && !photos.length){ setEaFormMsg("Write what was done today, or take photos, before submitting.", 'err'); return; }
+  if (photos.length < PHOTO_RECOMMENDED && !eaWarned[k]){
+    eaWarned[k] = true;
+    setEaFormMsg(`Only ${photos.length} photo${photos.length===1?'':'s'} taken — ${PHOTO_RECOMMENDED} are expected. Tap Submit again to send anyway, or take more photos.`, 'err');
+    return;
+  }
+  eaBusy = true;
+  const btn = document.querySelector('#eaPortal [data-ea-submit]'); if (btn) btn.disabled = true;
+  if (photos.length){
+    setEaFormMsg(`Uploading ${photos.length} photo(s)…`);
+    const results = await Promise.all(photos.map(p=> uploadPhoto(p.id, p.dataUrl)));
+    if (results.some(ok=>!ok)){
+      eaBusy = false; if (btn) btn.disabled = false;
+      setEaFormMsg('Photo upload failed — check your internet and tap Submit again. Nothing was saved.', 'err');
+      return;
+    }
+    photos.forEach(p=>{ photoCache[p.id] = p.dataUrl; });
+  }
+  const entry = { id: makeLogId(), key: k, label: editItemLabel(it), area: it.area||'', date: todayStr(), ts: Date.now(), type:'note', note: note || '(photo update)', by: eaUser };
+  if (photos.length) entry.photos = photos.map(p=>p.id);
+  workLog.push(entry);
+  eaDraft[k] = ''; eaPending[k] = []; delete eaWarned[k]; eaOpenKey = null;
+  eaFlash = '✅ Update sent — thank you!';
+  clearTimeout(eaFlashTimer); eaFlashTimer = setTimeout(()=>{ eaFlash = ''; renderEaPortal(true); }, 6000);
+  eaBusy = false;
+  recomputeDerived();
+  renderEaPortal(true);
+  window.scrollTo({ top:0, behavior:'smooth' });
+  pushWorkLogEntry(entry);
+}
+
+(function wireEaPortal(){
+  const root = document.getElementById('eaPortal');
+  root.addEventListener('change', e=>{
+    if (e.target.id === 'eaLoginName') eaOnNameChange();
+    if (e.target.classList && e.target.classList.contains('ea-file') && eaOpenKey){
+      const files = Array.from(e.target.files || []); e.target.value = '';
+      eaHandleCamera(eaOpenKey, files);
+    }
+  });
+  root.addEventListener('toggle', e=>{ if (e.target.id === 'eaCollector' && e.target.open) eaLoadCollectorTools(); }, true);
+  root.addEventListener('keydown', e=>{ if (e.key === 'Enter' && (e.target.id === 'eaPin' || e.target.id === 'eaPin2')) eaDoLogin(); });
+  root.addEventListener('click', async e=>{
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.id === 'eaLoginBtn') return eaDoLogin();
+    if (t.id === 'eaLogoutBtn') return eaLogout();
+    if (t.id === 'eaSummaryBtn'){ eaShowSummary = !eaShowSummary; return renderEaPortal(true); }
+    if (t.dataset.eaOpen){
+      const ta = root.querySelector('.ea-note'); if (ta && eaOpenKey) eaDraft[eaOpenKey] = ta.value;
+      const k = decodeURIComponent(t.dataset.eaOpen);
+      eaOpenKey = (eaOpenKey === k) ? null : k;
+      renderEaPortal(true);
+      if (eaOpenKey){ const c = root.querySelector('.ea-card [data-ea-cam]'); if (c) c.closest('.ea-card').scrollIntoView({ block:'nearest', behavior:'smooth' }); }
+      return;
+    }
+    if (t.hasAttribute('data-ea-cam')){ const inp = root.querySelector('.ea-file'); if (inp) inp.click(); return; }
+    if (t.dataset.eaRm && eaOpenKey){
+      const ta = root.querySelector('.ea-note'); if (ta) eaDraft[eaOpenKey] = ta.value;
+      eaPending[eaOpenKey] = (eaPending[eaOpenKey]||[]).filter(p=> p.id !== t.dataset.eaRm);
+      return renderEaPortal(true);
+    }
+    if (t.hasAttribute('data-ea-submit') && eaOpenKey) return eaSubmit(eaOpenKey);
+    if (t.id === 'eaSetMasterBtn'){
+      const m = document.getElementById('eaMasterNew').value.trim();
+      if (!/^[0-9]{4,8}$/.test(m)){ setEaCollMsg('Master PIN must be 4 to 8 digits.', 'err'); return; }
+      const r = await eaAuth({ action:'setmaster', master:m });
+      if (r.ok){ setEaCollMsg('Master PIN set. Keep it private.', 'ok'); setTimeout(eaLoadCollectorTools, 1200); }
+      else setEaCollMsg(r.error || 'Could not set the master PIN.', 'err');
+      return;
+    }
+    if (t.id === 'eaResetBtn'){
+      const name = document.getElementById('eaResetName').value, master = document.getElementById('eaMasterPin').value.trim(), pin = document.getElementById('eaResetPin').value.trim();
+      if (!name){ setEaCollMsg('Select the EA.', 'err'); return; }
+      if (!/^[0-9]{4}$/.test(pin)){ setEaCollMsg('The new PIN must be 4 digits.', 'err'); return; }
+      const r = await eaAuth({ action:'reset', name, pin, master });
+      if (r.ok){ setEaCollMsg(`PIN reset for ${name}. Tell them the new PIN.`, 'ok'); document.getElementById('eaMasterPin').value = ''; document.getElementById('eaResetPin').value = ''; }
+      else if (r.locked) setEaCollMsg(`Too many wrong master PINs. Try again in ${r.minutes} minute(s).`, 'err');
+      else if (r.wrong) setEaCollMsg(`Wrong master PIN. ${r.left} attempt(s) left.`, 'err');
+      else setEaCollMsg(r.error || 'Could not reset the PIN.', 'err');
+      return;
+    }
+  });
+  window.__eaPortalReady = true;
+  renderEaPortal(true);
+})();
 
 document.getElementById('btnAddTodayNote').addEventListener('click', async ()=>{
   if (editSelIdx===null) return;
