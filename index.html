@@ -623,8 +623,46 @@
   .ea-earlier .e-note{ background:var(--gridline); border-radius:8px; padding:8px 10px; margin-top:6px; color:var(--text-primary); }
   .ea-toggle-summary{ margin-top:6px; }
   .ea-done-group summary{ cursor:pointer; padding:10px 2px; font-size:14px; color:var(--text-secondary); }
+  .ea-q{ margin-top:14px; font-size:15px; font-weight:700; }
+  .ea-yn{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px; }
+  .ea-yn button{ min-height:52px; font-size:16px; font-weight:700; border-radius:12px; border:2px solid var(--baseline); background:#fff; color:var(--text-primary); cursor:pointer; }
+  .ea-yn button.sel-yes{ border-color:var(--good); background:var(--good-bg); color:#0a6a0a; }
+  .ea-yn button.sel-no{ border-color:var(--critical); background:var(--critical-bg); color:#8a1f1f; }
+  .ea-rlabel{ display:block; margin-top:14px; font-size:14px; font-weight:700; }
+  .ea-rlabel small{ font-weight:400; color:var(--text-secondary); }
+  .ea-form .ea-rlabel + textarea{ margin-top:6px; }
+  .wd-chip{ display:inline-block; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:999px; margin-right:6px; }
+  .wd-chip.yes{ background:var(--good-bg); color:#0a6a0a; } .wd-chip.no{ background:var(--critical-bg); color:#8a1f1f; }
   body.ea-mode .collector-view{ display:none; }
   @media (min-width:900px){ .ea-portal{ max-width:720px; } }
+
+  /* ===== Public "Site photos & remarks" page (link ends with #photos) ===== */
+  #photoFeed{ display:none; }
+  body.feed-mode #photoFeed{ display:block; }
+  body.feed-mode .app-tab, body.feed-mode footer, body.feed-mode #bottomNav{ display:none !important; }
+  body.feed-mode header.top .sub{ display:none; }
+  body.feed-mode .wrap{ padding-bottom:40px; }
+  @media (min-width:900px){ body.feed-mode{ background:var(--page); } body.feed-mode .wrap{ margin:0 auto; max-width:1100px; } }
+  .pf-bar{ display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; background:var(--surface-1); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px; }
+  .pf-bar label{ display:flex; flex-direction:column; gap:4px; font-size:12px; font-weight:600; color:var(--text-secondary); flex:1 1 140px; min-width:130px; }
+  .pf-bar select, .pf-bar input[type=date], .pf-bar input[type=text]{ font-size:16px; padding:9px 10px; border:1px solid var(--baseline); border-radius:9px; background:#fff; font-family:inherit; width:100%; }
+  .pf-bar .pf-check{ flex-direction:row; align-items:center; gap:8px; flex:1 1 150px; font-size:14px; color:var(--text-primary); }
+  .pf-bar .pf-check input{ width:20px; height:20px; }
+  .pf-actions{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; }
+  .pf-btn{ border:1px solid var(--baseline); background:var(--surface-1); border-radius:10px; padding:10px 14px; font-size:14px; font-weight:600; cursor:pointer; min-height:42px; text-decoration:none; color:var(--text-primary); display:inline-block; }
+  .pf-summary{ font-size:14px; color:var(--text-secondary); margin:4px 0 12px; }
+  .pf-date{ font-size:15px; margin:18px 0 8px; padding-bottom:4px; border-bottom:2px solid var(--gridline); }
+  .pf-card{ background:var(--surface-1); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:12px; }
+  .pf-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+  .pf-title{ font-size:15.5px; font-weight:700; line-height:1.3; word-break:break-word; }
+  .pf-meta{ font-size:12.5px; color:var(--text-secondary); margin-top:3px; }
+  .pf-note{ margin-top:10px; font-size:14.5px; line-height:1.45; white-space:pre-wrap; word-break:break-word; }
+  .pf-photos{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:10px; }
+  @media (min-width:700px){ .pf-photos{ grid-template-columns:repeat(4,1fr); } }
+  .pf-photos img{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:10px; border:1px solid var(--border); cursor:zoom-in; background:var(--gridline); }
+  .pf-photos img.photo-missing{ opacity:.35; }
+  .pf-empty{ padding:24px 12px; text-align:center; color:var(--text-secondary); background:var(--surface-1); border:1px dashed var(--baseline); border-radius:12px; }
+  .ea-feedlink{ display:inline-block; margin-top:10px; font-size:14px; font-weight:600; color:var(--series-1); text-decoration:none; }
 </style>
 </head>
 <body>
@@ -637,6 +675,31 @@
       Generated <b id="genDate"></b> &middot; Latest field update captured in source: <b id="latestSnapDate"></b>
     </div>
   </header>
+
+  <section id="photoFeed" aria-label="Site photos and remarks">
+    <h2 class="sectiontitle">📸 Site photos &amp; remarks</h2>
+    <div class="pf-actions">
+      <a class="pf-btn" href="#" id="pfBack">← Open full dashboard</a>
+      <button type="button" class="pf-btn" id="pfCopy">🔗 Copy link to share</button>
+      <button type="button" class="pf-btn" id="pfRefresh">⟳ Refresh</button>
+      <span class="pf-summary" id="pfCopyMsg" style="margin:0;"></span>
+    </div>
+    <div class="pf-bar">
+      <label>Period
+        <select id="pfPeriod">
+          <option value="today">Today</option><option value="yesterday">Yesterday</option>
+          <option value="7days">Last 7 days</option><option value="all">All dates</option><option value="pick">Pick a date…</option>
+        </select>
+      </label>
+      <label id="pfDateWrap" style="display:none;">Date <input type="date" id="pfDate"></label>
+      <label>Engineering Assistant <select id="pfEa"><option value="">All</option></select></label>
+      <label>Work done today? <select id="pfWd"><option value="">All</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+      <label>Search work <input type="text" id="pfSearch" placeholder="e.g. Cladding" autocomplete="off"></label>
+      <label class="pf-check"><input type="checkbox" id="pfPhotosOnly"> With photos only</label>
+    </div>
+    <div class="pf-summary" id="pfSummary"></div>
+    <div id="pfList"></div>
+  </section>
 
   <div class="app-tab active" id="tabToday">
   <section class="detail-section ea-portal" id="eaPortal" aria-live="polite"></section>
@@ -2065,7 +2128,7 @@ function renderReports(){
       body.innerHTML = dayEntries.map(l=>`
         <div class="report-row" data-daylog-id="${l.id}">
           <div class="t">${l.label}</div>
-          <div class="m">${l.area?l.area+' &middot; ':''}${l.type==='payment' ? '💰 Payment added: <b>'+formatINR(parseAmount(l.amount))+'</b>' : '📝 '+(l.note||'').replace(/</g,'&lt;')}</div>
+          <div class="m">${l.area?l.area+' &middot; ':''}${l.type==='payment' ? '💰 Payment added: <b>'+formatINR(parseAmount(l.amount))+'</b>' : '📝 '+(l.workDone?`<span class="wd-chip ${l.workDone}">Work done: ${wdLabel(l.workDone)}</span>`:'')+(l.note||'').replace(/</g,'&lt;')}</div>
           ${photoStripHtml(l)}
         </div>`).join('');
       wirePhotoThumbs(body);
@@ -2386,6 +2449,7 @@ renderTargetsSection();
 // (they depend on date parsing / officer-name normalisation done in the Python build step,
 // not ported to this page) — an edit will not move an item in/out of those three sections.
 function recomputeDerived(){
+  if (window.__pfReady) renderPhotoFeed();
   AGG = computeAggregates();
   renderKPIs();
   renderAreaChart();
@@ -3193,6 +3257,102 @@ document.getElementById('edTodayPhotos').addEventListener('change', async e=>{
 });
 
 
+
+// ===================== Public "Site photos & remarks" page =====================
+// Opened by a link ending in #photos (e.g. https://…/ICC-dashboard-/#photos). Read-only, no login: it lists the
+// work-log NOTES (remarks, "work done" Yes/No, photos) for everyone to see, newest first. Payments are never shown here.
+const PF = { period:'today', date:'', ea:'', wd:'', q:'', photosOnly:false };
+let pfTimer = null;
+function pfShareUrl(){ return location.origin + location.pathname + '#photos'; }
+function pfEaOf(l){
+  if (l.by) return l.by;
+  const it = allItems.find(x=> itemKey(x) === l.key);
+  return it ? (it.assigned_ea || '') : '';
+}
+function pfTitleOf(l){
+  const it = allItems.find(x=> itemKey(x) === l.key);
+  return it ? it.item : (l.label || 'Work');
+}
+function pfInPeriod(l){
+  const today = todayStr();
+  if (PF.period === 'all') return true;
+  if (PF.period === 'today') return l.date === today;
+  if (PF.period === 'yesterday') return l.date === new Date(Date.now() - 86400000).toLocaleDateString('en-CA');
+  if (PF.period === '7days') return l.date >= new Date(Date.now() - 6*86400000).toLocaleDateString('en-CA') && l.date <= today;
+  if (PF.period === 'pick') return l.date === (PF.date || today);
+  return true;
+}
+function renderPhotoFeed(){
+  const list = document.getElementById('pfList');
+  if (!list || !document.body.classList.contains('feed-mode')) return;
+  // EA filter options (names from the roster plus anyone who has logged an update)
+  const sel = document.getElementById('pfEa');
+  const names = uniqueSorted([...eaNamesLive(), ...workLog.filter(l=>l.type!=='payment').map(pfEaOf)]);
+  const sig = names.join('|');
+  if (sel.dataset.sig !== sig){ sel.innerHTML = '<option value="">All</option>' + names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join(''); sel.value = PF.ea; sel.dataset.sig = sig; }
+  const q = PF.q.trim().toLowerCase();
+  const rows = workLog.filter(l=> l.type !== 'payment')
+    .filter(pfInPeriod)
+    .filter(l=> !PF.ea || pfEaOf(l) === PF.ea)
+    .filter(l=> !PF.wd || l.workDone === PF.wd)
+    .filter(l=> !PF.photosOnly || (Array.isArray(l.photos) && l.photos.length))
+    .filter(l=> !q || (pfTitleOf(l) + ' ' + (l.area||'') + ' ' + (l.note||'')).toLowerCase().includes(q))
+    .sort((a,b)=> (b.ts||0) - (a.ts||0));
+  const photoTotal = rows.reduce((n,l)=> n + (Array.isArray(l.photos) ? l.photos.length : 0), 0);
+  const works = new Set(rows.map(l=>l.key)).size;
+  document.getElementById('pfSummary').textContent = `${rows.length} update${rows.length===1?'':'s'} · ${photoTotal} photo${photoTotal===1?'':'s'} · ${works} work${works===1?'':'s'}`;
+  if (!rows.length){ list.innerHTML = '<div class="pf-empty">No updates match these filters yet. Try “Last 7 days” or “All dates”.</div>'; return; }
+  let html = '', lastDate = '';
+  rows.forEach(l=>{
+    if (l.date !== lastDate){ html += `<h3 class="pf-date">${esc(dayLabel(l.date))}</h3>`; lastDate = l.date; }
+    const ea = pfEaOf(l);
+    const time = l.ts ? new Date(l.ts).toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' }) : '';
+    const chip = l.workDone ? `<span class="wd-chip ${l.workDone}">Work done: ${l.workDone === 'yes' ? 'Yes' : 'No'}</span>` : '';
+    const photos = (Array.isArray(l.photos) ? l.photos : []).map(id=>`<img loading="lazy" alt="Site photo" src="${photoUrl(id)}">`).join('');
+    html += `<article class="pf-card">
+      <div class="pf-top"><div class="pf-title">${esc(pfTitleOf(l))}</div><div>${chip}</div></div>
+      <div class="pf-meta">${[l.area, ea ? '👷 '+ea : '', time].filter(Boolean).map(esc).join(' · ')}</div>
+      ${l.note ? `<div class="pf-note">${esc(l.note)}</div>` : ''}
+      ${photos ? `<div class="pf-photos">${photos}</div>` : ''}
+    </article>`;
+  });
+  list.innerHTML = html;
+  list.querySelectorAll('.pf-photos img').forEach(img=>{
+    img.addEventListener('click', ()=>{ if (!img.classList.contains('photo-missing')) openPhotoLightbox(img.src); });
+    img.addEventListener('error', ()=> img.classList.add('photo-missing'));
+  });
+}
+function applyFeedMode(){
+  const on = /^#photos\b/.test(location.hash);
+  document.body.classList.toggle('feed-mode', on);
+  clearInterval(pfTimer); pfTimer = null;
+  if (on){
+    renderPhotoFeed();
+    window.scrollTo({ top:0 });
+    pfTimer = setInterval(()=>{ if (!document.hidden) pullSharedEdits(false); }, 60000); // keep a left-open page fresh
+  }
+}
+(function wirePhotoFeed(){
+  const $ = id => document.getElementById(id);
+  $('pfDate').max = todayStr();
+  $('pfPeriod').addEventListener('change', e=>{ PF.period = e.target.value; $('pfDateWrap').style.display = PF.period === 'pick' ? '' : 'none'; if (PF.period === 'pick' && !$('pfDate').value){ $('pfDate').value = todayStr(); PF.date = todayStr(); } renderPhotoFeed(); });
+  $('pfDate').addEventListener('change', e=>{ PF.date = e.target.value; renderPhotoFeed(); });
+  $('pfEa').addEventListener('change', e=>{ PF.ea = e.target.value; renderPhotoFeed(); });
+  $('pfWd').addEventListener('change', e=>{ PF.wd = e.target.value; renderPhotoFeed(); });
+  $('pfSearch').addEventListener('input', e=>{ PF.q = e.target.value; renderPhotoFeed(); });
+  $('pfPhotosOnly').addEventListener('change', e=>{ PF.photosOnly = e.target.checked; renderPhotoFeed(); });
+  $('pfRefresh').addEventListener('click', ()=> pullSharedEdits(false).then(renderPhotoFeed));
+  $('pfBack').addEventListener('click', e=>{ e.preventDefault(); history.pushState('', document.title, location.pathname + location.search); applyFeedMode(); window.scrollTo({ top:0 }); });
+  $('pfCopy').addEventListener('click', async ()=>{
+    const url = pfShareUrl(), msg = $('pfCopyMsg');
+    try{ await navigator.clipboard.writeText(url); msg.textContent = '✅ Link copied: ' + url; }
+    catch(e){ msg.textContent = 'Copy this link: ' + url; }
+  });
+  window.addEventListener('hashchange', applyFeedMode);
+  window.__pfReady = true;
+  applyFeedMode();
+})();
+
 // ===================== Engineering Assistant portal (Today tab) =====================
 // An EA picks their name and enters a 4-digit PIN (checked by the Worker's /ea-auth route — a soft gate,
 // the shared sync endpoint itself is unchanged), then sees only the works assigned to them, with today's
@@ -3206,6 +3366,8 @@ try{ eaUser = localStorage.getItem(EA_LS_KEY) || null; }catch(e){}
 const eaDraft = {};      // itemKey -> note text (kept across re-renders)
 const eaPending = {};    // itemKey -> [{id, dataUrl}]
 const eaWarned = {};     // itemKey -> true once the "only N photos" warning was shown
+const eaYN = {};         // itemKey -> 'yes' | 'no' (was work done today?) for the form currently being filled
+function wdLabel(v){ return v==='yes' ? 'Yes' : v==='no' ? 'No' : ''; }
 let eaOpenKey = null, eaBusy = false, eaShowSummary = false, eaFlash = '', eaFlashTimer = null;
 let eaSig = '', eaLoginMode = 'pick'; // eaLoginMode: pick | login | setup
 
@@ -3275,6 +3437,7 @@ function eaLoginHtml(){
     </div>
     <button type="button" class="ea-btn" id="eaLoginBtn" disabled>Log in</button>
     <div class="ea-msg" id="eaLoginMsg"></div>
+    <a class="ea-feedlink" href="#photos">📸 View all site photos &amp; remarks (no login needed) →</a>
     <details class="ea-collector" id="eaCollector">
       <summary>Collector tools — forgot a PIN?</summary>
       <div id="eaCollectorBody"><div class="ea-msg">Loading…</div></div>
@@ -3304,7 +3467,7 @@ function eaWorksHtml(items){
       : `<div class="ea-alert all">✅ All your active works have today's update. Thank you!</div>`;
   }
   if (eaFlash) h += `<div class="ea-flash">${esc(eaFlash)}</div>`;
-  h += `<button type="button" class="ea-btn secondary ea-toggle-summary" id="eaSummaryBtn">${eaShowSummary ? '👷 Back to my works only' : '📊 Show full dashboard summary'}</button></div>`;
+  h += `<a class="ea-feedlink" href="#photos">📸 View all site photos &amp; remarks →</a><button type="button" class="ea-btn secondary ea-toggle-summary" id="eaSummaryBtn">${eaShowSummary ? '👷 Back to my works only' : '📊 Show full dashboard summary'}</button></div>`;
   h += `<div class="ea-list">${ordered.map(eaCardHtml).join('')}</div>`;
   if (done.length) h += `<details class="ea-done-group"><summary>✔ ${done.length} completed work${done.length===1?'':'s'} assigned to you (no update needed)</summary>${done.map(it=>`<div class="ea-card done"><div class="ea-card-top" style="cursor:default;"><div class="ea-ctext"><div class="ea-ctitle">${esc(it.item)}</div><div class="ea-carea">${esc(it.area||'')}</div></div><span class="ea-chip done">Completed</span></div></div>`).join('')}</details>`;
   return h;
@@ -3314,7 +3477,8 @@ function eaCardHtml(it){
   const k = itemKey(it), entries = eaTodayEntries(it);
   const isDone = entries.length > 0, open = eaOpenKey === k;
   const photoCount = entries.reduce((n,l)=> n + (Array.isArray(l.photos) ? l.photos.length : 0), 0);
-  const chip = isDone ? `<span class="ea-chip done">✅ Updated${photoCount ? ' · '+photoCount+' 📷' : ' · no photos'}</span>` : `<span class="ea-chip todo">🔴 Update needed</span>`;
+  const lastWd = (entries.slice().reverse().find(l=> l.workDone) || {}).workDone;
+  const chip = isDone ? `<span class="ea-chip done">✅ Updated${lastWd ? ' · Done: '+wdLabel(lastWd) : ''}${photoCount ? ' · '+photoCount+' 📷' : ''}</span>` : `<span class="ea-chip todo">🔴 Update needed</span>`;
   let h = `<div class="ea-card ${isDone?'done':'todo'}" data-k="${encodeURIComponent(k)}">
     <button type="button" class="ea-card-top" data-ea-open="${encodeURIComponent(k)}" aria-expanded="${open}">
       <span class="ea-ctext"><span class="ea-ctitle">${esc(it.item)}</span>${it.area?`<span class="ea-carea" style="display:block;">${esc(it.area)}</span>`:''}</span>${chip}
@@ -3323,9 +3487,16 @@ function eaCardHtml(it){
     const pend = eaPending[k] || [];
     h += `<div class="ea-form">`;
     if (entries.length){
-      h += `<div class="ea-earlier">Already sent today:${entries.map(l=>`<div class="e-note">${esc(l.note||'')}${photoStripHtml(l)}</div>`).join('')}</div>`;
+      h += `<div class="ea-earlier">Already sent today:${entries.map(l=>`<div class="e-note">${l.workDone?`<span class="wd-chip ${l.workDone}">Work done: ${wdLabel(l.workDone)}</span>`:''}${esc(l.note||'')}${photoStripHtml(l)}</div>`).join('')}</div>`;
     }
-    h += `<textarea class="ea-note" rows="3" placeholder="What was done on this work today?"></textarea>
+    const yn = eaYN[k];
+    h += `<div class="ea-q">Was work done today?</div>
+      <div class="ea-yn" role="group" aria-label="Was work done today?">
+        <button type="button" data-ea-yn="yes" class="${yn==='yes'?'sel-yes':''}" aria-pressed="${yn==='yes'}">✅ Yes</button>
+        <button type="button" data-ea-yn="no" class="${yn==='no'?'sel-no':''}" aria-pressed="${yn==='no'}">❌ No</button>
+      </div>
+      <label class="ea-rlabel" for="eaRemarks">Remarks <small>${yn==='no' ? '(required — say why work was not done)' : '(optional — what was done, any issue)'}</small></label>
+      <textarea class="ea-note" id="eaRemarks" rows="3" placeholder="${yn==='no' ? 'Reason work was not done today' : 'Remarks on this work'}"></textarea>
       <button type="button" class="ea-cam" data-ea-cam ${pend.length>=PHOTO_MAX?'disabled':''}>📷 Take photo</button>
       <input type="file" class="ea-file" accept="image/*" capture="environment" style="display:none;">
       <div class="ea-phint" id="eaPhotoHint"></div>
@@ -3342,8 +3513,8 @@ function updateEaPhotoHint(k, text, cls){
   if (!el) return;
   const n = (eaPending[k]||[]).length;
   if (text){ el.textContent = text; el.className = 'ea-phint' + (cls?' '+cls:''); return; }
-  if (n === 0) { el.textContent = `Take at least ${PHOTO_RECOMMENDED} photos of the work (up to ${PHOTO_MAX}). Photos must be taken now with the camera.`; el.className = 'ea-phint'; }
-  else if (n < PHOTO_RECOMMENDED){ el.textContent = `${n} photo taken — take ${PHOTO_RECOMMENDED - n} more.`; el.className = 'ea-phint warn'; }
+  if (n === 0) { el.textContent = eaYN[k]==='no' ? `Photos are optional when no work was done. Photos must be taken now with the camera.` : `Take at least ${PHOTO_RECOMMENDED} photos of the work (up to ${PHOTO_MAX}). Photos must be taken now with the camera.`; el.className = 'ea-phint'; }
+  else if (n < PHOTO_RECOMMENDED && eaYN[k] !== 'no'){ el.textContent = `${n} photo taken — take ${PHOTO_RECOMMENDED - n} more.`; el.className = 'ea-phint warn'; }
   else { el.textContent = `✓ ${n} photos ready` + (n < PHOTO_MAX ? ` (up to ${PHOTO_MAX - n} more)` : ''); el.className = 'ea-phint ok'; }
 }
 function setEaFormMsg(text, cls){ const el = document.getElementById('eaFormMsg'); if (el){ el.textContent = text; el.className = 'ea-msg' + (cls?' '+cls:''); } }
@@ -3444,8 +3615,10 @@ async function eaSubmit(k){
   const note = ((ta ? ta.value : eaDraft[k]) || '').trim();
   eaDraft[k] = ta ? ta.value : (eaDraft[k] || '');
   const photos = (eaPending[k] || []).slice();
-  if (!note && !photos.length){ setEaFormMsg("Write what was done today, or take photos, before submitting.", 'err'); return; }
-  if (photos.length < PHOTO_RECOMMENDED && !eaWarned[k]){
+  const yn = eaYN[k];
+  if (yn !== 'yes' && yn !== 'no'){ setEaFormMsg('Please choose Yes or No — was work done today?', 'err'); return; }
+  if (yn === 'no' && !note){ setEaFormMsg('Please write the reason in Remarks — why was work not done today?', 'err'); return; }
+  if (yn === 'yes' && photos.length < PHOTO_RECOMMENDED && !eaWarned[k]){
     eaWarned[k] = true;
     setEaFormMsg(`Only ${photos.length} photo${photos.length===1?'':'s'} taken — ${PHOTO_RECOMMENDED} are expected. Tap Submit again to send anyway, or take more photos.`, 'err');
     return;
@@ -3462,10 +3635,10 @@ async function eaSubmit(k){
     }
     photos.forEach(p=>{ photoCache[p.id] = p.dataUrl; });
   }
-  const entry = { id: makeLogId(), key: k, label: editItemLabel(it), area: it.area||'', date: todayStr(), ts: Date.now(), type:'note', note: note || '(photo update)', by: eaUser };
+  const entry = { id: makeLogId(), key: k, label: editItemLabel(it), area: it.area||'', date: todayStr(), ts: Date.now(), type:'note', note: note || (photos.length ? '(photo update)' : '(no remarks)'), workDone: yn, by: eaUser };
   if (photos.length) entry.photos = photos.map(p=>p.id);
   workLog.push(entry);
-  eaDraft[k] = ''; eaPending[k] = []; delete eaWarned[k]; eaOpenKey = null;
+  eaDraft[k] = ''; eaPending[k] = []; delete eaWarned[k]; delete eaYN[k]; eaOpenKey = null;
   eaFlash = '✅ Update sent — thank you!';
   clearTimeout(eaFlashTimer); eaFlashTimer = setTimeout(()=>{ eaFlash = ''; renderEaPortal(true); }, 6000);
   eaBusy = false;
@@ -3498,6 +3671,11 @@ async function eaSubmit(k){
       renderEaPortal(true);
       if (eaOpenKey){ const c = root.querySelector('.ea-card [data-ea-cam]'); if (c) c.closest('.ea-card').scrollIntoView({ block:'nearest', behavior:'smooth' }); }
       return;
+    }
+    if (t.dataset.eaYn && eaOpenKey){
+      const ta = root.querySelector('.ea-note'); if (ta) eaDraft[eaOpenKey] = ta.value;
+      eaYN[eaOpenKey] = t.dataset.eaYn; delete eaWarned[eaOpenKey];
+      return renderEaPortal(true);
     }
     if (t.hasAttribute('data-ea-cam')){ const inp = root.querySelector('.ea-file'); if (inp) inp.click(); return; }
     if (t.dataset.eaRm && eaOpenKey){
@@ -3840,8 +4018,9 @@ function getReportExportData(){
       l.type==='payment' ? 'Payment' : 'Note',
       l.type==='payment' ? formatINR(parseAmount(l.amount)) : (l.note||''),
       (l.photos && l.photos.length) ? String(l.photos.length) : '',
+      l.workDone ? wdLabel(l.workDone) : '',
     ]);
-    return { title:`ICC Srikakulam — Day-wise Work Log — ${dayLabel(daylogDate)}`, filename:`ICC_Daywise_Work_Log_${daylogDate}`, headers:['Date','Work Item','Area','Type','Details','Photos'], rows };
+    return { title:`ICC Srikakulam — Day-wise Work Log — ${dayLabel(daylogDate)}`, filename:`ICC_Daywise_Work_Log_${daylogDate}`, headers:['Date','Work Item','Area','Type','Details','Photos','Work done today?'], rows };
   }
   if (activeReportTab === 'daily'){
     const items = allItems.filter(it=>it.status_cat==='In Progress');
