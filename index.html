@@ -504,6 +504,7 @@
     .bottom-nav-btn[data-tab="targets"].active{ color:#b39aff; }
     .bottom-nav-btn[data-tab="progress"].active{ color:#3fd6a6; }
     .bottom-nav-btn[data-tab="urgent"].active{ color:#ff8a8a; }
+    .bottom-nav-btn[data-tab="add"].active{ color:#7fe08a; }
   }
 
   /* Menu tab: sub-menu list + detail drill-down */
@@ -662,6 +663,41 @@
   .pf-photos img{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:10px; border:1px solid var(--border); cursor:zoom-in; background:var(--gridline); }
   .pf-photos img.photo-missing{ opacity:.35; }
   .pf-empty{ padding:24px 12px; text-align:center; color:var(--text-secondary); background:var(--surface-1); border:1px dashed var(--baseline); border-radius:12px; }
+  .ea-tile-photos{ display:inline-block; margin-top:8px; padding:8px 0 2px; font-size:13px; font-weight:650; color:var(--series-1); text-decoration:none; }
+  .ea-tile-photos:hover{ text-decoration:underline; }
+  .dc-linkrow{ padding:0 14px 10px; font-size:13px; } .dc-linkrow a{ font-weight:650; color:var(--series-1); text-decoration:none; }
+
+  /* ===== AI photo summary, advanced entry, Add Work tab (18-Dec-2026) ===== */
+  .ai-sum{ margin-top:8px; padding:8px 10px; border-radius:9px; background:#f1f5fb; border:1px solid #d5e0f0; font-size:13px; line-height:1.45; color:var(--text-primary); }
+  .ai-flag{ display:inline-block; font-size:12px; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--warning-bg); color:#8a5a00; margin-bottom:4px; }
+  .ea-adv{ margin-top:16px; border:1px solid var(--baseline); border-radius:12px; background:#fbfcfe; }
+  .ea-adv > summary{ cursor:pointer; list-style:none; padding:14px; font-weight:700; font-size:15px; min-height:48px; display:flex; align-items:center; }
+  .ea-adv > summary::-webkit-details-marker{ display:none; }
+  .ea-adv-body{ padding:2px 14px 16px; border-top:1px solid var(--border); }
+  .ea-adv-body label{ display:block; margin-top:12px; font-size:13.5px; font-weight:700; }
+  .ea-adv-body input, .ea-adv-body select, .ea-adv-body textarea{ width:100%; font-size:16px; padding:10px; border:1px solid var(--baseline); border-radius:9px; background:#fff; font-family:inherit; margin-top:4px; box-sizing:border-box; }
+  .ea-adv-body textarea{ min-height:72px; }
+  .ea-adv-name{ margin-top:12px; font-size:13.5px; } .ea-adv-name div{ margin-top:4px; padding:10px; background:var(--page); border-radius:9px; font-weight:600; }
+  .ea-adv-note{ font-size:12.5px; color:var(--text-secondary); margin-top:10px; }
+  .ea-adv-diff{ margin-top:12px; border:1px solid var(--border); border-radius:10px; overflow:hidden; font-size:13.5px; }
+  .ea-adv-diff .row{ padding:8px 10px; border-bottom:1px solid var(--gridline); } .ea-adv-diff .row:last-child{ border-bottom:0; }
+  .ea-adv-diff .old{ color:#8a1f1f; text-decoration:line-through; } .ea-adv-diff .new{ color:#0a6a0a; font-weight:600; }
+  .ea-adv-actions{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .aw-wrap{ max-width:720px; }
+  .aw-wrap label.aw-l{ display:block; margin-top:14px; font-size:14px; font-weight:700; }
+  .aw-wrap label.aw-l small{ font-weight:400; color:var(--text-secondary); }
+  .aw-wrap input[type=text], .aw-wrap select, .aw-wrap textarea{ width:100%; font-size:16px; padding:11px; border:1px solid var(--baseline); border-radius:10px; background:#fff; font-family:inherit; margin-top:6px; box-sizing:border-box; }
+  .aw-wrap textarea{ min-height:120px; }
+  .aw-voice{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px; }
+  .aw-voice button{ min-height:46px; padding:0 16px; font-size:15px; font-weight:700; border-radius:12px; border:1px solid var(--baseline); background:var(--surface-1); cursor:pointer; }
+  .aw-voice button.rec{ background:var(--critical-bg); border-color:var(--critical); color:#8a1f1f; }
+  .aw-voice select{ width:auto; margin:0; min-height:46px; }
+  .aw-result{ margin-top:14px; padding:14px; border-radius:12px; background:var(--good-bg); border:1px solid #bfe3bf; font-size:14.5px; line-height:1.5; }
+  .aw-result.warn{ background:var(--warning-bg); border-color:#f0d9a0; }
+  .ea-ai-settings{ margin-top:16px; padding-top:12px; border-top:1px dashed var(--baseline); }
+  .ea-ai-settings h4{ margin:0 0 6px; font-size:14px; } .ea-ai-settings label{ display:block; margin-top:8px; font-size:13.5px; }
+  .ea-ai-settings input[type=password]{ width:100%; font-size:16px; padding:10px; border:1px solid var(--baseline); border-radius:9px; margin-top:6px; box-sizing:border-box; }
+  .bottom-nav-btn[data-tab="add"].active{ color:var(--good); }
   .ea-feedlink{ display:inline-block; margin-top:10px; font-size:14px; font-weight:600; color:var(--series-1); text-decoration:none; }
 
   /* ===== Daily updates & photos compliance (Today tab, Collector view) ===== */
@@ -1369,6 +1405,31 @@
   </div>
   </div>
 
+  <div class="app-tab" id="tabAdd">
+    <section class="detail-section aw-wrap" id="addWorkSection">
+      <h2>➕ Add a new work item</h2>
+      <label class="aw-l" for="awDesc">Describe the work <small>(type, or tap the microphone and speak)</small></label>
+      <textarea id="awDesc" placeholder="e.g. Water supply pipes and CP fittings are being fixed in the new toilet block, ground floor"></textarea>
+      <div class="aw-voice">
+        <button type="button" id="awMic">🎤 Speak</button>
+        <select id="awLang" aria-label="Voice language"><option value="en-IN">English (India)</option><option value="te-IN">తెలుగు</option><option value="hi-IN">हिन्दी</option></select>
+        <span class="ea-msg" id="awMicMsg" style="margin:0;"></span>
+      </div>
+      <label class="aw-l" for="awTitle">Work name <small>(optional — the AI will suggest one)</small></label>
+      <input type="text" id="awTitle" autocomplete="off" placeholder="e.g. Toilet block plumbing">
+      <label class="aw-l" for="awArea">Area / section <small>(optional)</small></label>
+      <select id="awArea"></select>
+      <label class="aw-l">Photos <small>(1 to 4 — take each from a different angle)</small></label>
+      <button type="button" class="ea-cam" id="awCam">📷 Take photo</button>
+      <input type="file" id="awFile" accept="image/*" capture="environment" style="display:none;">
+      <div class="ea-phint" id="awPhotoHint">Take at least 1 photo of the work with the camera.</div>
+      <div class="ea-thumbs" id="awThumbs"></div>
+      <button type="button" class="ea-btn" id="awSubmit">➕ Add work item &amp; auto-assign</button>
+      <div class="ea-msg" id="awMsg"></div>
+      <div id="awResult"></div>
+    </section>
+  </div>
+
   <footer>
     Data refreshed from the ICC Google Sheet, the latest pending-works Excel, and the circulated meeting agenda on <span id="genDate2"></span>. Status categories, officer-name merges, and contractor matches are derived programmatically — please have the Engineering Section spot-check before circulating externally.
   </footer>
@@ -1386,6 +1447,9 @@
     </button>
     <button type="button" class="bottom-nav-btn" data-tab="urgent">
       <span class="bn-icon">🔴</span><span class="bn-label">Urgent</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-tab="add">
+      <span class="bn-icon">➕</span><span class="bn-label">Add Work</span>
     </button>
   </nav>
 
@@ -1606,7 +1670,13 @@ function clearPendingPhotos(){ pendingPhotos = []; renderPendingPhotos(); }
 
 function photoStripHtml(l){
   if (!l || !Array.isArray(l.photos) || !l.photos.length) return '';
-  return `<div class="photo-strip">${l.photos.map(id=>`<img class="photo-thumb" loading="lazy" alt="Site photo" src="${photoUrl(id)}">`).join('')}</div>`;
+  return `<div class="photo-strip">${l.photos.map(id=>`<img class="photo-thumb" loading="lazy" alt="Site photo" src="${photoUrl(id)}">`).join('')}</div>` + aiSummaryHtml(l);
+}
+// "🤖 Status from photos" line (and a flag when the photos were sent despite a warning) for a work-log entry
+function aiSummaryHtml(l){
+  if (!l || (!l.aiSummary && !l.aiFlag)) return '';
+  const flag = l.aiFlag ? `<span class="ai-flag">⚠️ ${l.aiFlag === 'angle' ? 'Photos from the same angle' : 'Photos may not match this work'} — sent anyway</span> ` : '';
+  return `<div class="ai-sum">${flag}${l.aiSummary ? '🤖 <b>Status from photos:</b> ' + esc(l.aiSummary) : ''}</div>`;
 }
 function wirePhotoThumbs(root){
   if (!root) return;
@@ -1671,7 +1741,7 @@ const COMPLETE_CATS = ['Completed','Partially Complete'];
 // per the user's ask that the whole dashboard boil down to exactly 4 top-level parts.
 // Progress and Urgent each keep their own persistent-left-submenu layout (the same pattern
 // built for the old Menu tab); Today and Targets are flat (no submenu needed).
-const TAB_NAMES = ['today','targets','progress','urgent'];
+const TAB_NAMES = ['today','targets','progress','urgent','add'];
 function switchTab(name, opts){
   opts = opts || {};
   if (!TAB_NAMES.includes(name)) return;
@@ -2065,6 +2135,7 @@ function renderEaTiles(){
       <div class="ea-tile-big" style="color:${color};">${r.updatedCount}<span class="ea-tile-of">&nbsp;/ ${r.assignedCount}</span></div>
       <div class="ea-tile-label">project(s) updated today, of ${r.assignedCount} assigned</div>
       <div class="stat-bar"><div class="stat-bar-fill" style="width:${pct}%;background:${color};"></div></div>
+      <a class="ea-tile-photos" href="${esc(pfHashFor(r.name,'today'))}">📸 Today's photos &amp; remarks →</a>
     </div>`;
   }).join('') : '<div class="section-note">No Engineering Assistants set up yet — add one in Works → Manage work items.</div>';
   const unassignedEl = document.getElementById('eaUnassignedNote');
@@ -2075,11 +2146,14 @@ function renderEaTiles(){
   }
   document.querySelectorAll('#eaTileGrid [data-ea]').forEach(el=>{
     const name = decodeURIComponent(el.dataset.ea);
-    el.addEventListener('click', ()=> applyFocus(
-      it=> (it.assigned_ea||'')===name,
-      `Engineering Assistant: ${name} — works needing today's update are listed first, with an "Updated Today?" column`,
-      { sortNotUpdatedFirst: true }
-    ));
+    el.addEventListener('click', ev=>{
+      if (ev.target.closest('a')) return;   // the photos link navigates on its own
+      applyFocus(
+        it=> (it.assigned_ea||'')===name,
+        `Engineering Assistant: ${name} — works needing today's update are listed first, with an "Updated Today?" column`,
+        { sortNotUpdatedFirst: true }
+      );
+    });
   });
 }
 
@@ -3348,6 +3422,7 @@ function renderDailyCompliance(){
       <span class="dc-chip ${r.noPhoto.length ? 'warn' : 'ok'}">📷 ${r.noPhoto.length} no photos</span>
       <span class="dc-chip ok">✅ ${r.upd.length} / ${r.assigned} updated</span>
       <span aria-hidden="true">${open ? '▴' : '▾'}</span></button>
+      <div class="dc-linkrow"><a href="${esc(pfHashFor(r.name, dcDate === todayStr() ? 'today' : 'pick', dcDate))}">📸 Photos &amp; remarks of ${esc(r.name)} for ${esc(dayLabel(dcDate))} →</a></div>
       ${open ? `<div class="dc-detail"><h4>🔴 Not yet updated (${r.pend.length})</h4>${dcListHtml(r.pend)}<h4>⚠️ Updated but no photos (${r.noPhoto.length})</h4>${dcListHtml(r.noPhoto)}<h4>✅ Updated with photos (${r.withPhoto.length})</h4>${dcListHtml(r.withPhoto)}</div>` : ''}
     </div>`;
   }).join('') : '<div class="section-note">No Engineering Assistant has active works assigned yet.</div>';
@@ -3385,7 +3460,45 @@ function renderDailyCompliance(){
 // work-log NOTES (remarks, "work done" Yes/No, photos) for everyone to see, newest first. Payments are never shown here.
 const PF = { period:'today', date:'', ea:'', wd:'', q:'', photosOnly:false };
 let pfTimer = null;
-function pfShareUrl(){ return location.origin + location.pathname + '#photos'; }
+const PF_PERIODS = ['today','yesterday','7days','all','pick'];
+function pfHashFor(ea, period, date){
+  const p = new URLSearchParams();
+  if (ea) p.set('ea', ea);
+  p.set('p', period || 'today');
+  if ((period || 'today') === 'pick' && date) p.set('d', date);
+  return '#photos?' + p.toString();
+}
+function pfShareUrl(){
+  const p = new URLSearchParams();
+  if (PF.ea) p.set('ea', PF.ea);
+  p.set('p', PF.period);
+  if (PF.period === 'pick') p.set('d', PF.date || todayStr());
+  if (PF.wd) p.set('wd', PF.wd);
+  if (PF.q.trim()) p.set('q', PF.q.trim());
+  if (PF.photosOnly) p.set('ph', '1');
+  return location.origin + location.pathname + '#photos?' + p.toString();
+}
+// A link like #photos?ea=Kranthi&p=today pre-sets the filters. A plain #photos keeps the filters as they are.
+function pfReadHash(){
+  const m = location.hash.match(/^#photos\?(.*)$/);
+  if (!m) return;
+  const p = new URLSearchParams(m[1]);
+  const per = p.get('p');
+  PF.period = PF_PERIODS.includes(per) ? per : 'today';
+  PF.date = /^\d{4}-\d{2}-\d{2}$/.test(p.get('d') || '') ? p.get('d') : '';
+  if (PF.period === 'pick' && !PF.date) PF.date = todayStr();
+  PF.ea = p.get('ea') || '';
+  PF.wd = ['yes','no'].includes(p.get('wd')) ? p.get('wd') : '';
+  PF.q = p.get('q') || '';
+  PF.photosOnly = p.get('ph') === '1';
+  const $ = id => document.getElementById(id);
+  $('pfPeriod').value = PF.period;
+  $('pfDateWrap').style.display = PF.period === 'pick' ? '' : 'none';
+  $('pfDate').value = PF.date || todayStr();
+  $('pfWd').value = PF.wd;
+  $('pfSearch').value = PF.q;
+  $('pfPhotosOnly').checked = PF.photosOnly;
+}
 function pfEaOf(l){
   if (l.by) return l.by;
   const it = allItems.find(x=> itemKey(x) === l.key);
@@ -3409,9 +3522,10 @@ function renderPhotoFeed(){
   if (!list || !document.body.classList.contains('feed-mode')) return;
   // EA filter options (names from the roster plus anyone who has logged an update)
   const sel = document.getElementById('pfEa');
-  const names = uniqueSorted([...eaNamesLive(), ...workLog.filter(l=>l.type!=='payment').map(pfEaOf)]);
+  const names = uniqueSorted([...eaNamesLive(), PF.ea, ...workLog.filter(l=>l.type!=='payment').map(pfEaOf)].filter(Boolean));
   const sig = names.join('|');
-  if (sel.dataset.sig !== sig){ sel.innerHTML = '<option value="">All</option>' + names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join(''); sel.value = PF.ea; sel.dataset.sig = sig; }
+  if (sel.dataset.sig !== sig){ sel.innerHTML = '<option value="">All</option>' + names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join(''); sel.dataset.sig = sig; }
+  sel.value = PF.ea;
   const q = PF.q.trim().toLowerCase();
   const rows = workLog.filter(l=> l.type !== 'payment')
     .filter(pfInPeriod)
@@ -3422,7 +3536,7 @@ function renderPhotoFeed(){
     .sort((a,b)=> (b.ts||0) - (a.ts||0));
   const photoTotal = rows.reduce((n,l)=> n + (Array.isArray(l.photos) ? l.photos.length : 0), 0);
   const works = new Set(rows.map(l=>l.key)).size;
-  document.getElementById('pfSummary').textContent = `${rows.length} update${rows.length===1?'':'s'} · ${photoTotal} photo${photoTotal===1?'':'s'} · ${works} work${works===1?'':'s'}`;
+  document.getElementById('pfSummary').textContent = `${PF.ea ? '👷 ' + PF.ea + ' — ' : ''}${rows.length} update${rows.length===1?'':'s'} · ${photoTotal} photo${photoTotal===1?'':'s'} · ${works} work${works===1?'':'s'}`;
   if (!rows.length){ list.innerHTML = '<div class="pf-empty">No updates match these filters yet. Try “Last 7 days” or “All dates”.</div>'; return; }
   let html = '', lastDate = '';
   rows.forEach(l=>{
@@ -3436,6 +3550,7 @@ function renderPhotoFeed(){
       <div class="pf-meta">${[l.area, ea ? '👷 '+ea : '', time].filter(Boolean).map(esc).join(' · ')}</div>
       ${l.note ? `<div class="pf-note">${esc(l.note)}</div>` : ''}
       ${photos ? `<div class="pf-photos">${photos}</div>` : ''}
+      ${aiSummaryHtml(l)}
     </article>`;
   });
   list.innerHTML = html;
@@ -3449,6 +3564,7 @@ function applyFeedMode(){
   document.body.classList.toggle('feed-mode', on);
   clearInterval(pfTimer); pfTimer = null;
   if (on){
+    pfReadHash();
     renderPhotoFeed();
     window.scrollTo({ top:0 });
     pfTimer = setInterval(()=>{ if (!document.hidden) pullSharedEdits(false); }, 60000); // keep a left-open page fresh
@@ -3485,6 +3601,107 @@ const EA_LS_KEY = 'icc_ea_user';
 const EA_PHOTO_MAX_AGE_MS = 30 * 60 * 1000; // a "camera" file older than this is treated as a gallery photo
 let eaUser = null;
 try{ eaUser = localStorage.getItem(EA_LS_KEY) || null; }catch(e){}
+// ===================== AI photo check, same-angle check, advanced entry (18-Dec-2026) =====================
+// aiCall -> Worker route POST <SYNC_ENDPOINT>ai. If the AI is unreachable/unavailable the app carries on without it
+// (photos are then saved with aiMatch "skipped") — a photo check must never stop a day's update.
+async function aiCall(payload, timeoutMs){
+  const ctl = new AbortController(); const t = setTimeout(()=> ctl.abort(), timeoutMs || 60000);
+  try{
+    const res = await fetch(SYNC_ENDPOINT + 'ai', { method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify(payload), signal: ctl.signal });
+    const data = await res.json().catch(()=>({}));
+    data.httpStatus = res.status; return data;
+  }catch(e){ return { ok:false, network:true, error:String((e && e.message) || e) }; }
+  finally{ clearTimeout(t); }
+}
+// Same-angle check done on the phone, instantly: each photo is shrunk to 32x24 grey pixels and two photos
+// whose brightness patterns correlate >= 0.92 are the same view (this ignores brightness/exposure changes).
+const SAME_ANGLE_CORR = 0.92;
+function photoSig(dataUrl){
+  return new Promise(resolve=>{
+    const im = new Image();
+    im.onload = ()=>{
+      try{
+        const W = 32, H = 24, c = document.createElement('canvas'); c.width = W; c.height = H;
+        const x = c.getContext('2d'); x.drawImage(im, 0, 0, W, H);
+        const d = x.getImageData(0, 0, W, H).data, g = new Float32Array(W*H);
+        for (let i = 0; i < W*H; i++) g[i] = 0.299*d[4*i] + 0.587*d[4*i+1] + 0.114*d[4*i+2];
+        resolve(g);
+      }catch(e){ resolve(null); }
+    };
+    im.onerror = ()=> resolve(null);
+    im.src = dataUrl;
+  });
+}
+function sigCorr(a, b){
+  if (!a || !b || a.length !== b.length) return 0;
+  let ma = 0, mb = 0; for (let i = 0; i < a.length; i++){ ma += a[i]; mb += b[i]; } ma /= a.length; mb /= b.length;
+  let n = 0, da = 0, db = 0; for (let i = 0; i < a.length; i++){ const x = a[i]-ma, y = b[i]-mb; n += x*y; da += x*x; db += y*y; }
+  if (da < 1e-6 || db < 1e-6) return 0;
+  return n / Math.sqrt(da*db);
+}
+function findSameAngle(sig, list){
+  for (let i = 0; i < list.length; i++) if (list[i].sig && sigCorr(sig, list[i].sig) >= SAME_ANGLE_CORR) return i;
+  return -1;
+}
+
+// Advanced data entry for an EA: every field of Manage Work Items > "Name of the work" except money
+// (estimated amount, sanctioned amount, its source, payments) which stay with the Collector.
+const EA_ADV_FIELDS = [
+  { key:'status_cat', label:'Status category', type:'select', opts:()=> STATUS_CAT_OPTIONS, blank:'— Select —' },
+  { key:'status_raw', label:'Status remark', type:'textarea' },
+  { key:'pending', label:'Pending with / officer', type:'text' },
+  { key:'dept', label:'Executing department', type:'select', opts:()=> EDIT_DEPT_OPTIONS, blank:'— Not assigned —' },
+  { key:'est', label:'Est. completion', type:'text' },
+  { key:'contractor', label:'Contractor', type:'text' },
+  { key:'physical_pct_manual', label:'Physical work progress (%)', type:'number' },
+  { key:'assigned_ea', label:'Assigned Engineering Assistant', type:'select', opts:()=> eaNamesLive(), blank:'— Not assigned —' },
+  { key:'target_type', label:'Target frequency', type:'select', opts:()=> ['daily','weekly'], labels:{ daily:'Daily', weekly:'Weekly' }, blank:'— No target set —' },
+  { key:'target_date', label:'Target due date', type:'date' },
+  { key:'target_desc', label:'Target description', type:'text' },
+];
+const eaAdvDraft = {}, eaAdvOpen = {}, eaAdvPreview = {}, eaAdvMsg = {}, eaAiRes = {};
+function eaAdvCur(it, key){ return it[key] == null ? '' : String(it[key]); }
+function eaAdvChanges(it, k){
+  const d = eaAdvDraft[k] || {}, out = [];
+  EA_ADV_FIELDS.forEach(f=>{
+    if (d[f.key] === undefined) return;
+    const nv = String(d[f.key]).trim(), ov = eaAdvCur(it, f.key).trim();
+    if (nv !== ov) out.push({ key:f.key, label:f.label, old:ov, new:nv });
+  });
+  return out;
+}
+function eaAdvHtml(it, k){
+  const d = eaAdvDraft[k] || {}, prev = eaAdvPreview[k], m = eaAdvMsg[k];
+  const val = f => d[f.key] !== undefined ? d[f.key] : eaAdvCur(it, f.key);
+  let h = `<details class="ea-adv" data-adv-details ${eaAdvOpen[k] ? 'open' : ''}><summary>⚙️ Advanced data entry — edit work details</summary><div class="ea-adv-body">
+    <div class="ea-adv-name"><b>Name of the work</b><div>${esc(editItemLabel(it))}</div></div>`;
+  EA_ADV_FIELDS.forEach(f=>{
+    const v = val(f), id = 'eaAdv_' + f.key;
+    h += `<label for="${id}">${esc(f.label)}</label>`;
+    if (f.type === 'select'){
+      let opts = f.opts().slice(); if (v && !opts.includes(v)) opts.unshift(v);
+      h += `<select id="${id}" data-adv="${f.key}"><option value="">${esc(f.blank || '')}</option>${opts.map(o=>`<option value="${esc(o)}"${o===v?' selected':''}>${esc((f.labels && f.labels[o]) || o)}</option>`).join('')}</select>`;
+    } else if (f.type === 'textarea'){
+      h += `<textarea id="${id}" data-adv="${f.key}" rows="3">${esc(v)}</textarea>`;
+    } else if (f.type === 'number'){
+      h += `<input type="number" id="${id}" data-adv="${f.key}" min="0" max="100" step="1" inputmode="decimal" value="${esc(v)}" placeholder="e.g. 65">`;
+    } else if (f.type === 'date'){
+      h += `<input type="date" id="${id}" data-adv="${f.key}" value="${esc(v)}">`;
+    } else {
+      h += `<input type="text" id="${id}" data-adv="${f.key}" value="${esc(v)}" autocomplete="off">`;
+    }
+  });
+  h += `<div class="ea-adv-note">Amounts and payments are not editable here — they stay with the Collector.</div>`;
+  if (prev){
+    h += `<div class="ea-adv-diff">${prev.map(c=>`<div class="row"><b>${esc(c.label)}</b><br><span class="old">${esc(c.old) || '—'}</span> → <span class="new">${esc(c.new) || '—'}</span></div>`).join('')}</div>
+      <div class="ea-adv-actions"><button type="button" class="ea-btn" data-adv-confirm>✔ Confirm &amp; save</button><button type="button" class="ea-btn secondary" data-adv-cancel>✕ Back</button></div>`;
+  } else {
+    h += `<button type="button" class="ea-btn secondary" data-adv-review>Review changes</button>`;
+  }
+  h += `<div class="ea-msg ${m && m.cls ? m.cls : ''}" id="eaAdvMsg">${m ? esc(m.text) : ''}</div></div></details>`;
+  return h;
+}
+
 const eaDraft = {};      // itemKey -> note text (kept across re-renders)
 const eaPending = {};    // itemKey -> [{id, dataUrl}]
 const eaWarned = {};     // itemKey -> true once the "only N photos" warning was shown
@@ -3625,6 +3842,7 @@ function eaCardHtml(it){
       <div class="ea-thumbs">${pend.map(p=>`<span class="photo-pending"><img alt="Photo" src="${p.dataUrl}"><button type="button" class="photo-x" data-ea-rm="${p.id}" aria-label="Remove photo">×</button></span>`).join('')}</div>
       <button type="button" class="ea-btn" data-ea-submit>✅ Submit today's update</button>
       <div class="ea-msg" id="eaFormMsg"></div>
+      ${eaAdvHtml(it, k)}
     </div>`;
   }
   return h + '</div>';
@@ -3708,7 +3926,20 @@ async function eaLoadCollectorTools(){
       <label>Collector master PIN</label><input type="password" id="eaMasterPin" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Master PIN">
       <label>New 4-digit PIN for the EA</label><input type="password" id="eaResetPin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">
       <button type="button" class="ea-btn secondary" id="eaResetBtn">Reset PIN</button><div class="ea-msg" id="eaCollMsg"></div>`;
+    eaAppendAiSettings(body);
   }
+}
+async function eaAppendAiSettings(body){
+  const st = await aiCall({ action:'status' }, 10000);
+  const div = document.createElement('div'); div.className = 'ea-ai-settings';
+  const cur = !st.ok ? 'Could not read the AI status.' : st.provider === 'claude' ? 'Active now: Claude (API key saved).' : (st.workersAvailable ? 'Active now: Cloudflare Workers AI (default).' : '⚠️ Active: Cloudflare Workers AI — but it is not connected to the Worker yet (add an AI binding named AI), so photo checks are skipped.');
+  div.innerHTML = `<h4>🤖 Photo checking AI</h4><div class="ea-msg" id="aiCurMsg" style="margin-top:0">${esc(cur)}</div>
+    <label><input type="radio" name="aiProv" value="workers" ${st.provider !== 'claude' ? 'checked' : ''}> Cloudflare Workers AI (default)</label>
+    <label><input type="radio" name="aiProv" value="claude" ${st.provider === 'claude' ? 'checked' : ''}> Claude (Anthropic API key)</label>
+    <input type="password" id="aiKey" autocomplete="off" placeholder="${st.claudeKeySet ? 'Key saved — leave blank to keep it' : 'Anthropic API key (sk-ant-…)'}">
+    <label for="aiMaster">Collector master PIN</label><input type="password" id="aiMaster" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Master PIN">
+    <button type="button" class="ea-btn secondary" id="aiSaveBtn">Save AI choice</button><div class="ea-msg" id="aiMsg"></div>`;
+  body.appendChild(div);
 }
 function setEaCollMsg(t, c){ const el = document.getElementById('eaCollMsg'); if (el){ el.textContent = t; el.className = 'ea-msg' + (c?' '+c:''); } }
 
@@ -3724,7 +3955,13 @@ async function eaHandleCamera(k, files){
   updateEaPhotoHint(k, 'Processing photo…');
   try{
     const dataUrl = await compressImage(f);
-    (eaPending[k] = eaPending[k] || []).push({ id: makePhotoId(), dataUrl });
+    const sig = await photoSig(dataUrl);
+    const dup = sig ? findSameAngle(sig, eaPending[k] || []) : -1;
+    if (dup >= 0){
+      updateEaPhotoHint(k, `📐 This looks like the same angle as photo ${dup+1}. Please move and take it from a different angle (another side or direction).`, 'err');
+      return;
+    }
+    (eaPending[k] = eaPending[k] || []).push({ id: makePhotoId(), dataUrl, sig });
     const ta = document.querySelector('#eaPortal .ea-note'); if (ta) eaDraft[k] = ta.value;
     renderEaPortal(true);
   }catch(e){ updateEaPhotoHint(k, 'Could not read that photo — please try again.', 'err'); }
@@ -3747,6 +3984,31 @@ async function eaSubmit(k){
   }
   eaBusy = true;
   const btn = document.querySelector('#eaPortal [data-ea-submit]'); if (btn) btn.disabled = true;
+  let ai = null;
+  if (yn === 'yes' && photos.length){
+    setEaFormMsg('🤖 Checking your photos…');
+    const sigKey = photos.map(p=>p.id).join(',') + '|' + note;
+    let cached = eaAiRes[k];
+    if (!cached || cached.sigKey !== sigKey){
+      const res = await aiCall({ action:'analyze', work:{ name: it.item, area: it.area || '', description: note }, photos: photos.map(p=>p.dataUrl) });
+      cached = eaAiRes[k] = { sigKey, res, overridden:false };
+    }
+    const res = cached.res;
+    if (res && res.ok){
+      const problem = res.sameAngle === true ? 'angle' : (res.match === 'no' ? 'mismatch' : '');
+      if (problem && !cached.overridden){
+        cached.overridden = true;   // a second tap sends it anyway, flagged for the Collector
+        eaBusy = false; if (btn) btn.disabled = false;
+        setEaFormMsg(problem === 'angle'
+          ? '📐 These photos look like the same angle. Please take each photo from a different position or direction, then submit again. (Tap Submit again to send anyway — it will be flagged for the Collector.)'
+          : `❌ These photos do not seem to show "${it.item}"${res.matchReason ? ' — ' + res.matchReason : ''}. Please take photos of this work. (Tap Submit again to send anyway — it will be flagged for the Collector.)`, 'err');
+        return;
+      }
+      ai = { summary: res.summary || '', match: res.match || 'unclear', flag: problem, provider: res.provider || '' };
+    } else {
+      ai = { summary:'', match:'skipped', flag:'', provider:'' };   // AI not reachable: do not block the update
+    }
+  }
   if (photos.length){
     setEaFormMsg(`Uploading ${photos.length} photo(s)…`);
     const results = await Promise.all(photos.map(p=> uploadPhoto(p.id, p.dataUrl)));
@@ -3759,9 +4021,10 @@ async function eaSubmit(k){
   }
   const entry = { id: makeLogId(), key: k, label: editItemLabel(it), area: it.area||'', date: todayStr(), ts: Date.now(), type:'note', note: note || (photos.length ? '(photo update)' : '(no remarks)'), workDone: yn, by: eaUser };
   if (photos.length) entry.photos = photos.map(p=>p.id);
+  if (ai){ entry.aiMatch = ai.match; if (ai.summary) entry.aiSummary = ai.summary; if (ai.flag) entry.aiFlag = ai.flag; if (ai.provider) entry.aiBy = ai.provider; }
   workLog.push(entry);
-  eaDraft[k] = ''; eaPending[k] = []; delete eaWarned[k]; delete eaYN[k]; eaOpenKey = null;
-  eaFlash = '✅ Update sent — thank you!';
+  eaDraft[k] = ''; eaPending[k] = []; delete eaWarned[k]; delete eaYN[k]; delete eaAiRes[k]; eaOpenKey = null;
+  eaFlash = '✅ Update sent — thank you!' + (ai && ai.summary ? ' 🤖 ' + ai.summary : '');
   clearTimeout(eaFlashTimer); eaFlashTimer = setTimeout(()=>{ eaFlash = ''; renderEaPortal(true); }, 6000);
   eaBusy = false;
   recomputeDerived();
@@ -3828,6 +4091,197 @@ async function eaSubmit(k){
   });
   window.__eaPortalReady = true;
   renderEaPortal(true);
+})();
+
+(function wireEaAdvanced(){
+  const root = document.getElementById('eaPortal');
+  root.addEventListener('input', e=>{
+    const k = eaOpenKey, f = e.target && e.target.dataset && e.target.dataset.adv;
+    if (!k || !f) return;
+    (eaAdvDraft[k] = eaAdvDraft[k] || {})[f] = e.target.value;
+    if (eaAdvPreview[k]){ delete eaAdvPreview[k]; }   // editing again clears a stale review
+  });
+  root.addEventListener('change', e=>{
+    const k = eaOpenKey, f = e.target && e.target.dataset && e.target.dataset.adv;
+    if (!k || !f) return;
+    (eaAdvDraft[k] = eaAdvDraft[k] || {})[f] = e.target.value;
+  });
+  root.addEventListener('toggle', e=>{
+    if (e.target && e.target.matches && e.target.matches('details[data-adv-details]') && eaOpenKey) eaAdvOpen[eaOpenKey] = e.target.open;
+  }, true);
+  root.addEventListener('click', async e=>{
+    const t = e.target.closest('button'); if (!t) return;
+    const k = eaOpenKey;
+    if (t.id === 'aiSaveBtn'){
+      const prov = (root.querySelector('input[name=aiProv]:checked') || {}).value || 'workers';
+      const key = document.getElementById('aiKey').value.trim(), master = document.getElementById('aiMaster').value.trim();
+      const msg = document.getElementById('aiMsg'); const say = (x, c)=>{ msg.textContent = x; msg.className = 'ea-msg' + (c ? ' ' + c : ''); };
+      if (!/^[0-9]{4,8}$/.test(master)){ say('Enter the Collector master PIN (4 to 8 digits).', 'err'); return; }
+      say('Saving…');
+      const r = await aiCall({ action:'setconfig', master, provider:prov, apiKey:key }, 15000);
+      if (r.ok){ say(r.provider === 'claude' ? 'Saved — photo checks now use Claude.' : 'Saved — photo checks now use Cloudflare Workers AI.', 'ok'); document.getElementById('aiKey').value = ''; document.getElementById('aiMaster').value = ''; }
+      else if (r.locked) say(`Too many wrong master PINs. Try again in ${r.minutes} minute(s).`, 'err');
+      else if (r.wrong) say(`Wrong master PIN. ${r.left} attempt(s) left.`, 'err');
+      else say(r.error || 'Could not save.', 'err');
+      return;
+    }
+    if (!k) return;
+    const it = allItems.find(x=> itemKey(x) === k); if (!it) return;
+    if (t.hasAttribute('data-adv-review')){
+      const ch = eaAdvChanges(it, k);
+      const d = eaAdvDraft[k] || {};
+      if (d.physical_pct_manual !== undefined && String(d.physical_pct_manual).trim() !== ''){
+        const n = Number(d.physical_pct_manual);
+        if (!isFinite(n) || n < 0 || n > 100){ eaAdvMsg[k] = { text:'Physical progress must be a number from 0 to 100.', cls:'err' }; eaAdvOpen[k] = true; return renderEaPortal(true); }
+      }
+      if (!ch.length){ eaAdvMsg[k] = { text:'No changes made — edit a field first.', cls:'err' }; }
+      else { eaAdvPreview[k] = ch; eaAdvMsg[k] = null; }
+      eaAdvOpen[k] = true; const ta = root.querySelector('.ea-note'); if (ta) eaDraft[k] = ta.value;
+      return renderEaPortal(true);
+    }
+    if (t.hasAttribute('data-adv-cancel')){ delete eaAdvPreview[k]; eaAdvOpen[k] = true; return renderEaPortal(true); }
+    if (t.hasAttribute('data-adv-confirm')){
+      t.disabled = true;
+      await pullSharedEdits(false);   // start from the latest shared values so nothing newer is overwritten
+      const cur = allItems.find(x=> itemKey(x) === k); if (!cur) return;
+      const changes = eaAdvChanges(cur, k);
+      if (!changes.length){ delete eaAdvPreview[k]; eaAdvMsg[k] = { text:'Nothing left to change — someone already saved these values.', cls:'ok' }; return renderEaPortal(true); }
+      const at = new Date().toLocaleString('en-IN', {day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'});
+      changes.forEach(c=>{ cur[c.key] = c.new; const rk = REF_FIELD_MAP[c.key]; if (rk && cur._ref) cur._ref[rk] = c.new; });
+      cur.editedAt = at; if (cur._ref) cur._ref.editedAt = at;
+      const chObj = {}; changes.forEach(c=>{ chObj[c.key] = { old:c.old, new:c.new, label:c.label }; });
+      editLog.push({ when: editLog.length+1, label: editItemLabel(cur), when_at: at, changes: chObj });
+      try{ renderEditLog(); }catch(err){}
+      delete eaAdvDraft[k]; delete eaAdvPreview[k]; eaAdvMsg[k] = null;
+      const moved = changes.some(c=> c.key === 'assigned_ea') && (cur.assigned_ea || '') !== eaUser;
+      recomputeDerived();
+      await pushSharedEdit(cur);
+      eaFlash = moved ? '✅ Saved — this work now belongs to another Engineering Assistant, so it has left your list.' : '✅ Work details saved.';
+      clearTimeout(eaFlashTimer); eaFlashTimer = setTimeout(()=>{ eaFlash = ''; renderEaPortal(true); }, 6000);
+      if (moved) eaOpenKey = null;
+      renderEaPortal(true);
+      window.scrollTo({ top:0, behavior:'smooth' });
+    }
+  });
+})();
+
+// ===================== "Add Work" tab: voice + photos + description -> new work, auto-assigned by AI =====================
+(function wireAddWork(){
+  const $ = id => document.getElementById(id);
+  const st = { photos: [], busy:false, rec:null };
+  const say = (t, c)=>{ const el = $('awMsg'); el.textContent = t || ''; el.className = 'ea-msg' + (c ? ' ' + c : ''); };
+  function fillAreas(){
+    const sel = $('awArea'), cur = sel.value;
+    sel.innerHTML = '<option value="">🤖 Let the AI choose the area</option>' + uniqueSorted(allItems.map(i=> i.area)).map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join('');
+    sel.value = cur;
+  }
+  function hint(t, cls){ const el = $('awPhotoHint'); el.textContent = t; el.className = 'ea-phint' + (cls ? ' ' + cls : ''); }
+  function renderThumbs(){
+    $('awThumbs').innerHTML = st.photos.map(p=>`<span class="photo-pending"><img alt="Photo" src="${p.dataUrl}"><button type="button" class="photo-x" data-aw-rm="${p.id}" aria-label="Remove photo">×</button></span>`).join('');
+    $('awCam').disabled = st.photos.length >= PHOTO_MAX;
+    const n = st.photos.length;
+    if (!n) hint('Take at least 1 photo of the work with the camera.');
+    else hint(`✓ ${n} photo${n === 1 ? '' : 's'} ready` + (n < PHOTO_MAX ? ' — more angles help the AI (up to ' + PHOTO_MAX + ')' : ''), 'ok');
+  }
+  async function addPhoto(f){
+    if (!f) return;
+    if (!/^image\//.test(f.type)){ hint('That file is not an image.', 'err'); return; }
+    if (f.lastModified && (Date.now() - f.lastModified) > EA_PHOTO_MAX_AGE_MS){ hint('Please take a fresh photo with the camera — gallery photos are not accepted.', 'err'); return; }
+    hint('Processing photo…');
+    try{
+      const dataUrl = await compressImage(f), sig = await photoSig(dataUrl);
+      const dup = sig ? findSameAngle(sig, st.photos) : -1;
+      if (dup >= 0){ hint(`📐 This looks like the same angle as photo ${dup+1}. Please move and take it from a different angle.`, 'err'); return; }
+      st.photos.push({ id: makePhotoId(), dataUrl, sig });
+      renderThumbs();
+    }catch(e){ hint('Could not read that photo — please try again.', 'err'); }
+  }
+  // ---- voice remarks (browser speech recognition; works best in Chrome on Android/desktop)
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  function stopVoice(){ try{ if (st.rec) st.rec.stop(); }catch(e){} }
+  function toggleVoice(){
+    const mic = $('awMic'), m = $('awMicMsg');
+    if (!SR){ m.textContent = 'Voice typing is not supported in this browser — use the microphone key on your keyboard instead.'; return; }
+    if (st.rec){ stopVoice(); return; }
+    const rec = new SR(); st.rec = rec;
+    rec.lang = $('awLang').value; rec.interimResults = true; rec.continuous = true;
+    const ta = $('awDesc'); const base = ta.value && !/\s$/.test(ta.value) ? ta.value + ' ' : ta.value; let finals = '';
+    rec.onresult = ev=>{
+      let interim = '';
+      for (let i = ev.resultIndex; i < ev.results.length; i++){
+        const r = ev.results[i]; if (r.isFinal) finals += r[0].transcript + ' '; else interim += r[0].transcript;
+      }
+      ta.value = base + finals + interim;
+    };
+    rec.onerror = ev=>{ m.textContent = ev.error === 'not-allowed' ? 'Microphone permission was denied — allow it in the browser settings.' : ev.error === 'no-speech' ? 'I did not hear anything — try again.' : 'Voice error: ' + ev.error; };
+    rec.onend = ()=>{ st.rec = null; mic.classList.remove('rec'); mic.textContent = '🎤 Speak'; if (ta.value.trim() && !m.textContent.startsWith('Mic') && !/denied|error|hear/.test(m.textContent)) m.textContent = ''; };
+    try{ rec.start(); mic.classList.add('rec'); mic.textContent = '⏹ Stop'; m.textContent = 'Listening… speak now.'; }
+    catch(e){ st.rec = null; m.textContent = 'Could not start the microphone.'; }
+  }
+  function roster(){
+    return eaNamesLive().map(name=>({ name, works: allItems.filter(i=> (i.assigned_ea||'') === name && i.status_cat !== 'Completed').slice(0, 25).map(i=> `${i.area || ''} — ${i.item}`) }));
+  }
+  function lightest(names){
+    let best = names[0], bn = Infinity;
+    names.forEach(n=>{ const c = allItems.filter(i=> (i.assigned_ea||'') === n && i.status_cat !== 'Completed').length; if (c < bn){ bn = c; best = n; } });
+    return best;
+  }
+  async function submit(){
+    if (st.busy) return;
+    const desc = $('awDesc').value.trim(), titleIn = $('awTitle').value.trim(), areaIn = $('awArea').value;
+    if (st.rec) stopVoice();
+    if (desc.length < 10){ say('Please describe the work (at least a short sentence) — type it or use the microphone.', 'err'); return; }
+    if (!st.photos.length){ say('Please take at least one photo of the work with the camera.', 'err'); return; }
+    const names = eaNamesLive();
+    if (!names.length){ say('No Engineering Assistants are set up yet.', 'err'); return; }
+    st.busy = true; $('awSubmit').disabled = true; $('awResult').innerHTML = '';
+    say('🤖 Analysing the photos and description, and choosing who should monitor this work…');
+    const photoUrls = st.photos.map(p=> p.dataUrl);
+    const [cls, an] = await Promise.all([
+      aiCall({ action:'classify', description: desc, title: titleIn, areas: uniqueSorted(allItems.map(i=> i.area)), depts: EDIT_DEPT_OPTIONS, statuses: STATUS_CAT_OPTIONS, roster: roster(), photos: photoUrls }),
+      aiCall({ action:'analyze', work:{ name: titleIn || desc.slice(0, 80), area: areaIn, description: desc }, photos: photoUrls }),
+    ]);
+    const aiOk = cls && cls.ok;
+    const ea = (aiOk && names.includes(cls.ea)) ? cls.ea : lightest(names);
+    const reason = aiOk && cls.ea === ea && cls.reason ? cls.reason : 'the AI was not available, so it went to the Engineering Assistant with the fewest active works.';
+    const baseTitle = (titleIn || (aiOk && cls.title) || desc.replace(/\s+/g, ' ').slice(0, 60)).trim();
+    const area = areaIn || (aiOk && cls.area) || 'New works';
+    const status = (aiOk && STATUS_CAT_OPTIONS.includes(cls.status_cat)) ? cls.status_cat : 'Not Started';
+    const dept = (aiOk && EDIT_DEPT_OPTIONS.includes(cls.dept)) ? cls.dept : null;
+    let title = baseTitle, n = 2;
+    while (allItems.some(it=> itemKey(it) === `Area Tracker|||${area}|||${title}`)) title = `${baseTitle} (${n++})`;
+    say(`Uploading ${st.photos.length} photo(s)…`);
+    const ups = await Promise.all(st.photos.map(p=> uploadPhoto(p.id, p.dataUrl)));
+    if (ups.some(ok=>!ok)){ st.busy = false; $('awSubmit').disabled = false; say('Photo upload failed — check your internet and tap the button again. Nothing was saved.', 'err'); return; }
+    st.photos.forEach(p=>{ photoCache[p.id] = p.dataUrl; });
+    const at = new Date().toLocaleString('en-IN', {day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'});
+    const newItem = materializeAddedItem({ source:'Area Tracker', area, sub:null, item:title, status_cat:status, status_raw:desc.slice(0, 400), pending:null, dept, est:null, contractor:null, physical_pct_manual:null, est_amount:null, sanctioned_amount:null, sanction_source:null, assigned_ea:ea, target_type:null, target_date:null, target_desc:null, editedAt:at });
+    editLog.push({ when: editLog.length+1, label: editItemLabel(newItem), when_at: at, type:'add' });
+    try{ renderEditLog(); }catch(e){}
+    const entry = { id: makeLogId(), key: itemKey(newItem), label: editItemLabel(newItem), area, date: todayStr(), ts: Date.now(), type:'note', note: desc, by: eaUser || '', photos: st.photos.map(p=> p.id) };
+    if (an && an.ok){ entry.aiMatch = an.match || 'unclear'; if (an.summary) entry.aiSummary = an.summary; if (an.provider) entry.aiBy = an.provider; }
+    else entry.aiMatch = 'skipped';
+    workLog.push(entry);
+    recomputeDerived();
+    pushSharedAddition(stripRef(newItem));
+    pushWorkLogEntry(entry);
+    $('awResult').innerHTML = `<div class="aw-result ${aiOk ? '' : 'warn'}">✅ <b>${esc(title)}</b> added under <b>${esc(area)}</b>.<br>👷 Auto-assigned to <b>${esc(ea)}</b> — ${esc(reason)}` +
+      (status ? `<br>Status: ${esc(status)}${dept ? ' · Department: ' + esc(dept) : ''}` : '') +
+      (an && an.ok && an.summary ? `<br>🤖 <b>Status from photos:</b> ${esc(an.summary)}` : '') +
+      (an && an.ok && an.match === 'no' ? `<br>⚠️ The photos may not show this work — please check.` : '') +
+      `<br><small>You can change the assignment later in Progress → Manage Work Items.</small></div>`;
+    st.photos = []; renderThumbs(); $('awDesc').value = ''; $('awTitle').value = ''; $('awArea').value = ''; fillAreas();
+    say('');
+    st.busy = false; $('awSubmit').disabled = false;
+  }
+  $('awMic').addEventListener('click', toggleVoice);
+  $('awCam').addEventListener('click', ()=> $('awFile').click());
+  $('awFile').addEventListener('change', e=>{ const f = (e.target.files || [])[0]; e.target.value = ''; addPhoto(f); });
+  $('awThumbs').addEventListener('click', e=>{ const b = e.target.closest('[data-aw-rm]'); if (b){ st.photos = st.photos.filter(p=> p.id !== b.dataset.awRm); renderThumbs(); } });
+  $('awSubmit').addEventListener('click', submit);
+  document.querySelectorAll('.bottom-nav-btn[data-tab="add"]').forEach(b=> b.addEventListener('click', fillAreas));
+  fillAreas(); renderThumbs();
+  window.__awReady = true;
 })();
 
 document.getElementById('btnAddTodayNote').addEventListener('click', async ()=>{
