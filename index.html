@@ -698,6 +698,35 @@
   .ea-ai-settings h4{ margin:0 0 6px; font-size:14px; } .ea-ai-settings label{ display:block; margin-top:8px; font-size:13.5px; }
   .ea-ai-settings input[type=password]{ width:100%; font-size:16px; padding:10px; border:1px solid var(--baseline); border-radius:9px; margin-top:6px; box-sizing:border-box; }
   .bottom-nav-btn[data-tab="add"].active{ color:var(--good); }
+
+  /* ---- Collector tools, remarks, WhatsApp queue (23-Dec-2026) ---- */
+  .col-box{ background:var(--surface-1); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin:8px 0; font-size:14px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .col-box.on{ background:var(--good-bg); color:#0a6a0a; border-color:var(--good); }
+  .col-box input[type=password]{ font-size:16px; padding:9px 10px; border:1px solid var(--baseline); border-radius:9px; width:150px; letter-spacing:4px; text-align:center; }
+  .col-h{ font-size:15px; margin:18px 0 6px; } .col-row{ display:flex; flex-wrap:wrap; gap:10px; margin:8px 0; } .col-row label, .col-lbl{ font-size:13px; font-weight:600; display:block; }
+  .col-row select, .col-lbl textarea{ display:block; font-size:15px; padding:9px; border:1px solid var(--baseline); border-radius:9px; margin-top:4px; max-width:100%; background:var(--surface-1); color:var(--text-primary); font-family:inherit; }
+  .col-lbl textarea{ width:100%; box-sizing:border-box; margin-bottom:10px; }
+  .col-list{ max-height:320px; overflow:auto; border:1px solid var(--border); border-radius:10px; background:var(--surface-1); }
+  .col-item{ display:flex; gap:10px; align-items:flex-start; padding:9px 12px; border-bottom:1px solid var(--gridline); cursor:pointer; font-size:14px; }
+  .col-item input{ width:20px; height:20px; margin-top:2px; flex:none; } .col-item small{ color:var(--text-secondary); }
+  .col-q{ border:1px solid var(--border); border-radius:10px; padding:8px 10px; margin-bottom:8px; background:var(--surface-1); } .col-q-t{ font-weight:650; font-size:13.5px; }
+  .col-confirm{ margin-top:10px; padding:10px 12px; border-radius:10px; background:var(--warning-bg, #fff4d6); font-size:14px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .col-go{ margin-top:6px; }
+  .rm-send, .rm-cancel, .rm-add{ font-size:14px; font-weight:650; border-radius:10px; padding:9px 14px; min-height:40px; cursor:pointer; border:1px solid var(--baseline); background:var(--surface-1); color:var(--text-primary); }
+  .rm-send{ background:var(--series-1); border-color:var(--series-1); color:#fff; } .rm-send:disabled{ opacity:.5; cursor:default; }
+  .rm-add{ margin-top:10px; color:var(--series-1); border-color:var(--series-1); }
+  .rm-link{ background:none; border:0; color:var(--series-1); text-decoration:underline; cursor:pointer; font-size:12.5px; padding:2px 4px; }
+  .rm-form textarea, .rm-card textarea{ width:100%; box-sizing:border-box; font-size:15px; padding:9px; border:1px solid var(--baseline); border-radius:9px; margin-top:8px; font-family:inherit; background:var(--surface-1); color:var(--text-primary); }
+  .rm-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; } .rm-msg{ font-size:13px; min-height:16px; margin-top:6px; } .rm-msg.err{ color:var(--critical); font-weight:600; } .rm-msg.ok{ color:var(--good); font-weight:600; }
+  .rm-block{ margin-top:10px; border-left:4px solid var(--series-1); background:#eef5fd; border-radius:8px; padding:8px 10px; }
+  .rm-head{ font-size:12.5px; color:var(--text-secondary); } .rm-text{ font-size:14.5px; margin-top:3px; white-space:pre-wrap; word-break:break-word; }
+  .rm-ack{ font-size:12.5px; margin-top:6px; color:#0a6a0a; font-weight:600; } .rm-ack.pend{ color:#8a1f1f; }
+  .rm-wa{ font-size:12.5px; margin-top:6px; color:var(--text-secondary); } .rm-wa.ok{ color:#0a6a0a; } .rm-wa a{ font-weight:650; color:var(--series-1); }
+  .rm-banner{ margin-top:14px; padding:12px; border-radius:12px; border:1px solid var(--border); background:var(--surface-1); } .rm-banner.open{ border-color:var(--critical); background:var(--critical-bg); }
+  .rm-banner-t{ font-size:15px; font-weight:700; margin-bottom:6px; }
+  .rm-card{ background:var(--surface-1); border:1px solid var(--border); border-left:5px solid var(--critical); border-radius:10px; padding:10px 12px; margin-top:8px; color:var(--text-primary); } .rm-card.done{ border-left-color:var(--good); }
+  .rm-where{ font-size:13.5px; margin-bottom:3px; } .rm-done summary{ cursor:pointer; padding:8px 0; font-size:13.5px; }
+  .ea-crm{ display:block; font-size:12px; font-weight:700; color:#8a1f1f; margin-top:2px; } .ea-tile-rm{ font-size:12.5px; font-weight:700; color:#8a1f1f; margin-top:6px; }
   .ea-feedlink{ display:inline-block; margin-top:10px; font-size:14px; font-weight:600; color:var(--series-1); text-decoration:none; }
 
   /* ===== Daily updates & photos compliance (Today tab, Collector view) ===== */
@@ -744,6 +773,7 @@
       <button type="button" class="pf-btn" id="pfRefresh">⟳ Refresh</button>
       <span class="pf-summary" id="pfCopyMsg" style="margin:0;"></span>
     </div>
+    <div id="pfColBar"></div>
     <div class="pf-bar">
       <label>Period
         <select id="pfPeriod">
@@ -763,6 +793,11 @@
 
   <div class="app-tab active" id="tabToday">
   <section class="detail-section ea-portal" id="eaPortal" aria-live="polite"></section>
+
+  <section class="detail-section collector-view" id="colPanel">
+    <h2 class="sectiontitle">🔐 Collector tools — remarks, reassign, WhatsApp queue</h2>
+    <div id="colPanelBody"></div>
+  </section>
 
   <section class="detail-section collector-view">
     <h2 class="sectiontitle">🧑‍💼 Engineering Assistant-wise updates today</h2>
@@ -2135,6 +2170,7 @@ function renderEaTiles(){
       <div class="ea-tile-big" style="color:${color};">${r.updatedCount}<span class="ea-tile-of">&nbsp;/ ${r.assignedCount}</span></div>
       <div class="ea-tile-label">project(s) updated today, of ${r.assignedCount} assigned</div>
       <div class="stat-bar"><div class="stat-bar-fill" style="width:${pct}%;background:${color};"></div></div>
+      ${(window.__colReady && remarksOpenFor(r.name).length) ? `<div class="ea-tile-rm">💬 ${remarksOpenFor(r.name).length} Collector remark${remarksOpenFor(r.name).length === 1 ? '' : 's'} awaiting action</div>` : ''}
       <a class="ea-tile-photos" href="${esc(pfHashFor(r.name,'today'))}">📸 Today's photos &amp; remarks →</a>
     </div>`;
   }).join('') : '<div class="section-note">No Engineering Assistants set up yet — add one in Works → Manage work items.</div>';
@@ -2722,6 +2758,7 @@ async function pullSharedEdits(showBanner){
     if (changed) recomputeDerived();
     const totalStored = Object.keys(state.edits).length + (state.additions||[]).length + (state.logs||[]).length + (state.agendaItems||[]).length;
     updateSyncStatus(true, totalStored);
+    if (window.__colReady) pullRemarks();
     if (showBanner) renderEditLog();
   } catch(e){
     syncAvailable = false;
@@ -3551,6 +3588,7 @@ function renderPhotoFeed(){
       ${l.note ? `<div class="pf-note">${esc(l.note)}</div>` : ''}
       ${photos ? `<div class="pf-photos">${photos}</div>` : ''}
       ${aiSummaryHtml(l)}
+      ${rmBlocksForLog(l)}${rmAddBoxHtml(l)}
     </article>`;
   });
   list.innerHTML = html;
@@ -3745,7 +3783,7 @@ function renderEaPortal(force){
   if (eaBusy && !force) return;
   // work list view: rebuild only when something visible actually changed (so typing isn't interrupted by background sync)
   const items = eaItemsFor(eaUser);
-  const sig = [eaUser, eaOpenKey, eaShowSummary, eaFlash, todayStr(),
+  const sig = [eaUser, eaOpenKey, eaShowSummary, eaFlash, todayStr(), (window.__colReady ? rmSigFor(eaUser) : ''),
     items.map(it=> itemKey(it)+':'+eaTodayEntries(it).length+':'+(eaPending[itemKey(it)]||[]).length+':'+it.status_cat).join(',')].join('#');
   if (!force && root.dataset.mode === 'works' && sig === eaSig) return;
   const openTa = root.querySelector('.ea-note');
@@ -3807,6 +3845,7 @@ function eaWorksHtml(items){
   }
   if (eaFlash) h += `<div class="ea-flash">${esc(eaFlash)}</div>`;
   h += `<a class="ea-feedlink" href="#photos">📸 View all site photos &amp; remarks →</a><button type="button" class="ea-btn secondary ea-toggle-summary" id="eaSummaryBtn">${eaShowSummary ? '👷 Back to my works only' : '📊 Show full dashboard summary'}</button></div>`;
+  if (window.__colReady) h += eaRemarksBannerHtml();
   h += `<div class="ea-list">${ordered.map(eaCardHtml).join('')}</div>`;
   if (done.length) h += `<details class="ea-done-group"><summary>✔ ${done.length} completed work${done.length===1?'':'s'} assigned to you (no update needed)</summary>${done.map(it=>`<div class="ea-card done"><div class="ea-card-top" style="cursor:default;"><div class="ea-ctext"><div class="ea-ctitle">${esc(it.item)}</div><div class="ea-carea">${esc(it.area||'')}</div></div><span class="ea-chip done">Completed</span></div></div>`).join('')}</details>`;
   return h;
@@ -3820,7 +3859,7 @@ function eaCardHtml(it){
   const chip = isDone ? `<span class="ea-chip done">✅ Updated${lastWd ? ' · Done: '+wdLabel(lastWd) : ''}${photoCount ? ' · '+photoCount+' 📷' : ''}</span>` : `<span class="ea-chip todo">🔴 Update needed</span>`;
   let h = `<div class="ea-card ${isDone?'done':'todo'}" data-k="${encodeURIComponent(k)}">
     <button type="button" class="ea-card-top" data-ea-open="${encodeURIComponent(k)}" aria-expanded="${open}">
-      <span class="ea-ctext"><span class="ea-ctitle">${esc(it.item)}</span>${it.area?`<span class="ea-carea" style="display:block;">${esc(it.area)}</span>`:''}</span>${chip}
+      <span class="ea-ctext"><span class="ea-ctitle">${esc(it.item)}</span>${it.area?`<span class="ea-carea" style="display:block;">${esc(it.area)}</span>`:''}${(window.__colReady && remarksOpenFor(eaUser).some(r=> r.type !== 'reassign' && r.key === k)) ? '<span class="ea-crm">💬 Collector\'s remark — action needed (see top)</span>' : ''}</span>${chip}
     </button>`;
   if (open){
     const pend = eaPending[k] || [];
@@ -4219,7 +4258,34 @@ async function eaSubmit(k){
     catch(e){ st.rec = null; m.textContent = 'Could not start the microphone.'; }
   }
   function roster(){
-    return eaNamesLive().map(name=>({ name, works: allItems.filter(i=> (i.assigned_ea||'') === name && i.status_cat !== 'Completed').slice(0, 25).map(i=> `${i.area || ''} — ${i.item}`) }));
+    return eaNamesLive().map(name=>{
+      const mine = allItems.filter(i=> (i.assigned_ea||'') === name && i.status_cat !== 'Completed');
+      const byArea = {}; mine.forEach(i=>{ const a = i.area || '—'; byArea[a] = (byArea[a] || 0) + 1; });
+      const areas = Object.keys(byArea).sort((x, y)=> byArea[y] - byArea[x]).slice(0, 12).map(a=> `${a} (${byArea[a]})`).join('; ');
+      return { name, areas, works: mine.slice(0, 25).map(i=> `${i.area || ''} — ${i.item}`) };
+    });
+  }
+  function canonArea(a){ const t = String(a || '').trim(); return uniqueSorted(allItems.map(i=> i.area)).find(x=> x.toLowerCase() === t.toLowerCase()) || t; }
+  // Who is working in this area? Active works first; if none are active, whoever handled works there before.
+  function areaOwners(area){
+    const same = i=> (i.area || '').toLowerCase() === (area || '').toLowerCase();
+    let rows = eaNamesLive().map(n=>({ name:n, n: allItems.filter(i=> (i.assigned_ea||'') === n && same(i) && i.status_cat !== 'Completed').length }));
+    if (!rows.some(r=> r.n > 0)) rows = eaNamesLive().map(n=>({ name:n, n: allItems.filter(i=> (i.assigned_ea||'') === n && same(i)).length }));
+    return rows.filter(r=> r.n > 0).sort((a, b)=> b.n - a.n);
+  }
+  // Order of preference: (1) the EA already working in this area, (2) the AI's pick by similar works, (3) fewest active works.
+  function pickEa(area, cls, names){
+    const owners = areaOwners(area);
+    const aiEa = (cls && names.includes(cls.ea)) ? cls.ea : '';
+    if (owners.length){
+      const top = owners.filter(o=> o.n === owners[0].n);
+      let ea = top[0].name;
+      if (top.length > 1) ea = (aiEa && top.some(o=> o.name === aiEa)) ? aiEa : lightest(top.map(o=> o.name));
+      const n = (owners.find(o=> o.name === ea) || {}).n || 0;
+      return { ea, how:'area', reason: `${ea} is already working in ${area} (${n} work${n === 1 ? '' : 's'} there), so this work goes to the same person.` };
+    }
+    if (aiEa) return { ea: aiEa, how:'ai', reason: (cls.reason || 'handles similar works') + ' (nobody is working in this area yet).' };
+    return { ea: lightest(names), how:'load', reason: `nobody is working in ${area} yet and the AI could not choose, so it went to the Engineering Assistant with the fewest active works.` };
   }
   function lightest(names){
     let best = names[0], bn = Infinity;
@@ -4242,10 +4308,10 @@ async function eaSubmit(k){
       aiCall({ action:'analyze', work:{ name: titleIn || desc.slice(0, 80), area: areaIn, description: desc }, photos: photoUrls }),
     ]);
     const aiOk = cls && cls.ok;
-    const ea = (aiOk && names.includes(cls.ea)) ? cls.ea : lightest(names);
-    const reason = aiOk && cls.ea === ea && cls.reason ? cls.reason : 'the AI was not available, so it went to the Engineering Assistant with the fewest active works.';
     const baseTitle = (titleIn || (aiOk && cls.title) || desc.replace(/\s+/g, ' ').slice(0, 60)).trim();
-    const area = areaIn || (aiOk && cls.area) || 'New works';
+    const area = canonArea(areaIn || (aiOk && cls.area) || 'New works');
+    const pick = pickEa(area, aiOk ? cls : null, names);
+    const ea = pick.ea, reason = pick.reason;
     const status = (aiOk && STATUS_CAT_OPTIONS.includes(cls.status_cat)) ? cls.status_cat : 'Not Started';
     const dept = (aiOk && EDIT_DEPT_OPTIONS.includes(cls.dept)) ? cls.dept : null;
     let title = baseTitle, n = 2;
@@ -4269,7 +4335,7 @@ async function eaSubmit(k){
       (status ? `<br>Status: ${esc(status)}${dept ? ' · Department: ' + esc(dept) : ''}` : '') +
       (an && an.ok && an.summary ? `<br>🤖 <b>Status from photos:</b> ${esc(an.summary)}` : '') +
       (an && an.ok && an.match === 'no' ? `<br>⚠️ The photos may not show this work — please check.` : '') +
-      `<br><small>You can change the assignment later in Progress → Manage Work Items.</small></div>`;
+      `<br><small>The Collector can change the assignment from Today → Collector tools.</small></div>`;
     st.photos = []; renderThumbs(); $('awDesc').value = ''; $('awTitle').value = ''; $('awArea').value = ''; fillAreas();
     say('');
     st.busy = false; $('awSubmit').disabled = false;
@@ -4830,6 +4896,255 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   });
 }
+
+// ===================== Collector tools: PIN login, reassign works, remarks + WhatsApp queue (23-Dec-2026) =====================
+// The Collector logs in with the master PIN (checked by the Worker route /ea-auth action "mastercheck"; the PIN is kept
+// in memory only for this page load). Logged in, the Collector can (1) add a remark against any EA update in the
+// "Site photos & remarks" page, (2) reassign works to another EA. Remarks are stored by the Worker route /remarks (each
+// write re-checks the PIN), shown to the concerned EA every day until they acknowledge, and queued for the ICC building
+// WhatsApp group (wa:"pending" until posted — Claude posts the queue on request, or the Collector taps "Send via WhatsApp").
+let remarksList = [];
+const COL = { ok:false, pin:'', busy:false, msg:'' };
+const COLUI = { area:'', from:'', target:'', note:'', sel:{}, confirm:false, msg:'', msgCls:'' };
+const rmDraft = {}, rmOpen = {}, rmMsg = {};
+const DASH_PUBLIC_URL = 'https://collectorsklm-pixel.github.io/ICC-dashboard-/';
+function rmFmtTime(ts){ try{ return new Date(ts).toLocaleString('en-IN', {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit'}); }catch(e){ return ''; } }
+function rmDateOf(r){ return r.ts ? new Date(r.ts).toLocaleDateString('en-CA') : ''; }
+// keep in step with remarkMessage() in the Worker
+function rmWaText(r){
+  const L = ["🏛️ *ICC Building – Collector's remark*"];
+  if (r.type === 'reassign'){ L.push('🔁 *Works reassigned*' + (r.ea ? ' to *' + r.ea + '*' : '')); if (r.label) L.push(r.label); }
+  else { if (r.area) L.push('📍 ' + r.area); if (r.label) L.push('🔨 ' + r.label); if (r.ea) L.push('👷 ' + r.ea + (r.date ? ' (update of ' + r.date + ')' : '')); if (r.context) L.push('_' + r.context + '_'); }
+  L.push('💬 *Collector:* ' + r.text);
+  L.push('Concerned staff: please act and confirm on the dashboard.');
+  L.push(DASH_PUBLIC_URL + '#photos');
+  return L.join('\n');
+}
+function rmWaLink(r){ return 'https://wa.me/?text=' + encodeURIComponent(rmWaText(r)); }
+async function remarksApi(payload){
+  try{
+    const res = await fetch(SYNC_ENDPOINT + 'remarks', { method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify(payload) });
+    const data = await res.json().catch(()=>({})); data.httpStatus = res.status; return data;
+  }catch(e){ return { ok:false, network:true }; }
+}
+function remarkTargetEa(r){
+  if (r.type === 'reassign') return r.ea || '';
+  const it = r.key ? allItems.find(x=> itemKey(x) === r.key) : null;
+  return (it && it.assigned_ea) || r.ea || '';
+}
+function remarksOpenFor(name){ return remarksList.filter(r=> !r.ack && remarkTargetEa(r) === name); }
+function rmSigFor(name){ return remarksList.filter(r=> remarkTargetEa(r) === name).map(r=> r.id + (r.ack ? 'a' : 'o')).join(',') + '|' + Object.keys(rmOpen).filter(k=> rmOpen[k]).join(','); }
+async function pullRemarks(){
+  try{
+    const res = await fetch(SYNC_ENDPOINT + 'remarks', { cache:'no-store' });
+    if (!res.ok) return;
+    const d = await res.json();
+    if (!d || !Array.isArray(d.remarks)) return;
+    const sig = d.remarks.map(r=> r.id + (r.ack ? 'a' : '') + r.wa).join(',');
+    const old = remarksList.map(r=> r.id + (r.ack ? 'a' : '') + r.wa).join(',');
+    remarksList = d.remarks;
+    if (sig !== old) renderRemarkViews();
+  }catch(e){}
+}
+function rmBlockHtml(r, forCollector){
+  const wa = forCollector
+    ? (r.wa === 'sent'
+        ? `<div class="rm-wa ok">✅ Posted to the ICC building WhatsApp group${r.waAt ? ' · ' + esc(rmFmtTime(r.waAt)) : ''} <button type="button" class="rm-link" data-rm-requeue="${esc(r.id)}">post again</button></div>`
+        : `<div class="rm-wa">⏳ Waiting to be posted to the ICC building WhatsApp group · <a href="${esc(rmWaLink(r))}" target="_blank" rel="noopener" data-rm-wa="${esc(r.id)}">📲 Send via WhatsApp</a> · <button type="button" class="rm-link" data-rm-sent="${esc(r.id)}">Mark as posted</button></div>`)
+    : '';
+  const ack = r.ack ? `<div class="rm-ack">✔ ${esc(r.ack.by || 'EA')} acknowledged · ${esc(rmFmtTime(r.ack.at))}${r.ack.reply ? ' — “' + esc(r.ack.reply) + '”' : ''}</div>` : `<div class="rm-ack pend">🔴 Awaiting action by ${esc(remarkTargetEa(r) || 'the concerned EA')}</div>`;
+  const del = forCollector ? ` <button type="button" class="rm-link" data-rm-del="${esc(r.id)}">delete</button>` : '';
+  return `<div class="rm-block"><div class="rm-head">💬 <b>Collector's ${r.type === 'reassign' ? 'instruction' : 'remark'}</b> · ${esc(rmFmtTime(r.ts))}${del}</div><div class="rm-text">${esc(r.text)}</div>${ack}${wa}</div>`;
+}
+function rmBlocksForLog(l){
+  const list = remarksList.filter(r=> r.type !== 'reassign' && r.logId === l.id);
+  return list.map(r=> rmBlockHtml(r, COL.ok)).join('');
+}
+function rmAddBoxHtml(l){
+  if (!COL.ok) return '';
+  const id = 'n:' + l.id;
+  if (!rmOpen[id]) return `<button type="button" class="rm-add" data-rm-open="${esc(id)}">💬 Add remark</button>`;
+  return `<div class="rm-form"><textarea data-rm-draft="${esc(id)}" rows="3" placeholder="Your remark for the concerned staff — it will be posted to the ICC building WhatsApp group">${esc(rmDraft[id] || '')}</textarea>
+    <div class="rm-actions"><button type="button" class="rm-send" data-rm-send="${esc(l.id)}">Send remark</button><button type="button" class="rm-cancel" data-rm-open="${esc(id)}">Cancel</button></div>
+    <div class="rm-msg ${rmMsg[id] && rmMsg[id].cls || ''}">${esc(rmMsg[id] && rmMsg[id].text || '')}</div></div>`;
+}
+// ---- Collector login box (feed page + Today tab)
+function colBoxHtml(){
+  if (COL.ok) return `<div class="col-box on">✅ <b>Collector mode</b> — you can add remarks on any update and reassign works. <button type="button" class="rm-cancel" data-col-logout>Log out</button></div>`;
+  return `<div class="col-box"><label><b>🔐 Collector login</b></label> <input type="password" inputmode="numeric" maxlength="8" autocomplete="off" data-col-pin placeholder="Master PIN"> <button type="button" class="rm-send" data-col-login>Log in</button> <span class="rm-msg ${COL.msgCls || ''}" data-col-msg>${esc(COL.msg || '')}</span></div>`;
+}
+async function colDoLogin(box){
+  const inp = box.querySelector('[data-col-pin]'), pin = (inp && inp.value || '').trim();
+  const say = (t, c)=>{ COL.msg = t; COL.msgCls = c || ''; const m = box.querySelector('[data-col-msg]'); if (m){ m.textContent = t; m.className = 'rm-msg ' + (c || ''); } };
+  if (!/^[0-9]{4,8}$/.test(pin)){ say('Enter the Collector master PIN (4 to 8 digits).', 'err'); return; }
+  say('Checking…');
+  const r = await eaAuth({ action:'mastercheck', master: pin });
+  if (r.ok){ COL.ok = true; COL.pin = pin; COL.msg = ''; COL.msgCls = ''; renderRemarkViews(); return; }
+  if (r.noMaster) say('The master PIN is not set yet — set it from Today → EA login → “Collector tools”.', 'err');
+  else if (r.locked) say(`Too many wrong PINs — try again in ${r.minutes} minute(s).`, 'err');
+  else if (r.wrong) say(`Wrong PIN (${r.left} attempt${r.left === 1 ? '' : 's'} left).`, 'err');
+  else say('Cannot reach the server — check the internet connection.', 'err');
+}
+function colLogout(){ COL.ok = false; COL.pin = ''; COLUI.sel = {}; COLUI.confirm = false; renderRemarkViews(); }
+// ---- Today-tab Collector panel: WhatsApp queue + reassign
+function colActive(it){ return it.status_cat !== 'Completed'; }
+function colReassignCandidates(){
+  return allItems.filter(it=> colActive(it)
+    && (!COLUI.area || (it.area || '') === COLUI.area)
+    && (!COLUI.from || (COLUI.from === '__none__' ? !(it.assigned_ea || '').trim() : (it.assigned_ea || '') === COLUI.from)));
+}
+function colPanelHtml(){
+  let h = colBoxHtml();
+  if (!COL.ok) return h + `<p class="section-note">Log in to add remarks to the assistants' updates and to reassign works. Remarks go to the concerned assistant and to the ICC building WhatsApp group.</p>`;
+  // WhatsApp queue
+  const pend = remarksList.filter(r=> r.wa === 'pending').sort((a,b)=> a.ts - b.ts);
+  h += `<h3 class="col-h">📲 WhatsApp queue <span class="count">${pend.length ? pend.length + ' waiting' : 'all posted'}</span></h3>`;
+  h += pend.length
+    ? `<p class="section-note">These remarks are waiting to be posted to the ICC building group. Ask Claude “post the ICC remarks to the group”, or tap <b>Send via WhatsApp</b> on each (pick the group, press Send, then <b>Mark as posted</b>).</p>` + pend.map(r=>`<div class="col-q"><div class="col-q-t">${esc(r.type === 'reassign' ? 'Reassigned to ' + (r.ea || '') : (r.label || 'Work'))}</div>${rmBlockHtml(r, true)}</div>`).join('')
+    : `<p class="section-note">✅ Nothing waiting — every remark has been posted to the group.</p>`;
+  // Reassign
+  const areas = uniqueSorted(allItems.map(i=> i.area));
+  const names = eaNamesLive();
+  const cands = colReassignCandidates();
+  const shown = cands.slice(0, 200);
+  const nSel = Object.keys(COLUI.sel).filter(k=> COLUI.sel[k] && cands.some(it=> itemKey(it) === k)).length;
+  h += `<h3 class="col-h">🔁 Reassign works to another Engineering Assistant</h3>
+    <div class="col-row">
+      <label>Area <select data-col-f="area"><option value="">All areas</option>${areas.map(a=>`<option value="${esc(a)}"${a === COLUI.area ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select></label>
+      <label>Currently with <select data-col-f="from"><option value="">Anyone</option><option value="__none__"${COLUI.from === '__none__' ? ' selected' : ''}>— Not assigned —</option>${names.map(n=>`<option value="${esc(n)}"${n === COLUI.from ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+    </div>
+    <div class="col-list">${shown.length ? shown.map(it=>{ const k = itemKey(it); return `<label class="col-item"><input type="checkbox" data-col-sel="${esc(encodeURIComponent(k))}"${COLUI.sel[k] ? ' checked' : ''}><span class="col-it"><b>${esc(it.item)}</b><br><small>${esc(it.area || '')} · 👷 ${esc(it.assigned_ea || 'not assigned')}</small></span></label>`; }).join('') : '<div class="section-note">No active works match these filters.</div>'}${cands.length > shown.length ? `<div class="section-note">Showing the first ${shown.length} of ${cands.length} — narrow the filters.</div>` : ''}</div>
+    <div class="col-row"><button type="button" class="rm-cancel" data-col-all>Select all shown</button><button type="button" class="rm-cancel" data-col-none>Clear</button></div>
+    <div class="col-row">
+      <label>Move selected to <select data-col-f="target"><option value="">— choose Engineering Assistant —</option>${names.map(n=>`<option value="${esc(n)}"${n === COLUI.target ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+    </div>
+    <label class="col-lbl">Instruction for the new assistant (optional — goes in the WhatsApp message)<textarea data-col-note rows="2" placeholder="e.g. Please take over from today and send an update with photos by 4 pm">${esc(COLUI.note)}</textarea></label>`;
+  if (COLUI.confirm && nSel && COLUI.target){
+    h += `<div class="col-confirm">Move <b>${nSel}</b> work${nSel === 1 ? '' : 's'} to <b>${esc(COLUI.target)}</b>? <button type="button" class="rm-send" data-col-do>Yes, reassign</button> <button type="button" class="rm-cancel" data-col-cancel>Cancel</button></div>`;
+  } else {
+    h += `<button type="button" class="rm-send col-go" data-col-go ${nSel && COLUI.target ? '' : 'disabled'}>Reassign ${nSel || ''} selected work${nSel === 1 ? '' : 's'}…</button>`;
+  }
+  h += `<div class="rm-msg ${COLUI.msgCls}">${esc(COLUI.msg)}</div>`;
+  return h;
+}
+async function colDoReassign(){
+  const cands = colReassignCandidates();
+  const picked = cands.filter(it=> COLUI.sel[itemKey(it)]);
+  const target = COLUI.target;
+  if (!picked.length || !target || !COL.ok) return;
+  const at = new Date().toLocaleString('en-IN', {day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'});
+  const olds = new Set(), labels = [];
+  const changed = [];
+  picked.forEach(it=>{
+    const old = it.assigned_ea || '';
+    if (old === target) return;
+    olds.add(old || 'unassigned');
+    it.assigned_ea = target; const rk = REF_FIELD_MAP.assigned_ea; if (rk && it._ref) it._ref[rk] = target;
+    it.editedAt = at; if (it._ref) it._ref.editedAt = at;
+    editLog.push({ when: editLog.length + 1, label: editItemLabel(it), when_at: at, changes: { assigned_ea: { old, new: target, label: 'Assigned Engineering Assistant' } } });
+    labels.push(it.item); changed.push(it);
+  });
+  if (!changed.length){ COLUI.msg = 'Those works already belong to ' + target + '.'; COLUI.msgCls = 'ok'; COLUI.confirm = false; COLUI.sel = {}; renderRemarkViews(); return; }
+  try{ renderEditLog(); }catch(e){}
+  recomputeDerived();
+  await Promise.all(changed.map(pushSharedEdit));
+  const label = changed.length + ' work' + (changed.length === 1 ? '' : 's') + ': ' + labels.slice(0, 6).join('; ') + (labels.length > 6 ? '; +' + (labels.length - 6) + ' more' : '');
+  const text = 'Reassigned from ' + [...olds].join(', ') + ' to ' + target + '.' + (COLUI.note.trim() ? ' ' + COLUI.note.trim() : '');
+  const r = await remarksApi({ action:'add', master: COL.pin, remark:{ id: 'R' + Date.now() + Math.random().toString(36).slice(2, 7), type:'reassign', ea: target, label, keys: changed.map(itemKey), date: todayStr(), text } });
+  if (r.ok){ await pullRemarks(); COLUI.msg = `✅ ${changed.length} work${changed.length === 1 ? '' : 's'} reassigned to ${target}. A notice is queued for the WhatsApp group and shown to ${target}.`; COLUI.msgCls = 'ok'; }
+  else { COLUI.msg = `Reassigned, but the notice could not be queued (${r.wrong ? 'wrong PIN' : r.locked ? 'PIN locked' : 'network error'}). The works have moved.`; COLUI.msgCls = 'err'; }
+  COLUI.confirm = false; COLUI.sel = {}; COLUI.note = '';
+  renderRemarkViews();
+}
+// ---- Rendering hooks
+let colPanelLast = '', colPanelOk = false;
+function renderColPanel(){
+  const body = document.getElementById('colPanelBody'); if (!body) return;
+  const active = document.activeElement;
+  if (colPanelOk === COL.ok && active && body.contains(active) && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA') && active.type !== 'checkbox') return; // don't wipe typing
+  colPanelOk = COL.ok;
+  const html = colPanelHtml();
+  if (html === colPanelLast) return;
+  colPanelLast = html; body.innerHTML = html;
+}
+function renderRemarkViews(){
+  colPanelLast = '';
+  renderColPanel();
+  const fb = document.getElementById('pfColBar'); if (fb && (fb.dataset.ok !== String(COL.ok) || !(document.activeElement && fb.contains(document.activeElement) && document.activeElement.tagName === 'INPUT'))){ fb.innerHTML = colBoxHtml(); fb.dataset.ok = String(COL.ok); }
+  try{ renderPhotoFeed(); }catch(e){}
+  try{ renderEaPortal(); }catch(e){}
+  try{ renderEaTiles(); }catch(e){}
+}
+// ---- EA side: open remarks banner
+function eaRemarksBannerHtml(){
+  const mine = remarksList.filter(r=> remarkTargetEa(r) === eaUser).sort((a,b)=> b.ts - a.ts);
+  const open = mine.filter(r=> !r.ack), done = mine.filter(r=> r.ack && (Date.now() - r.ack.at) < 7*86400000);
+  if (!open.length && !done.length) return '';
+  const card = r=>{
+    const id = r.id, isOpen = !!rmOpen['a:' + id];
+    const where = r.type === 'reassign' ? `🔁 <b>${esc(r.label || 'Works reassigned to you')}</b>` : `🔨 <b>${esc(r.label || 'Work')}</b>${r.area ? ' · ' + esc(r.area) : ''}`;
+    let h = `<div class="rm-card ${r.ack ? 'done' : 'open'}"><div class="rm-where">${where}</div><div class="rm-head">💬 Collector · ${esc(rmFmtTime(r.ts))}</div><div class="rm-text">${esc(r.text)}</div>`;
+    if (r.ack){ h += `<div class="rm-ack">✔ You acknowledged · ${esc(rmFmtTime(r.ack.at))}${r.ack.reply ? ' — “' + esc(r.ack.reply) + '”' : ''}</div>`; }
+    else if (!isOpen){ h += `<div class="rm-actions">${r.key ? `<button type="button" class="rm-cancel" data-rm-gowork="${esc(encodeURIComponent(r.key))}">Open this work</button>` : ''}<button type="button" class="rm-send" data-rm-open="a:${esc(id)}">✔ Seen / action taken</button></div>`; }
+    else { h += `<textarea data-rm-draft="a:${esc(id)}" rows="2" placeholder="What action did you take? (optional)">${esc(rmDraft['a:' + id] || '')}</textarea><div class="rm-actions"><button type="button" class="rm-send" data-rm-ack="${esc(id)}">Send</button><button type="button" class="rm-cancel" data-rm-open="a:${esc(id)}">Cancel</button></div><div class="rm-msg err">${esc(rmMsg['a:' + id] && rmMsg['a:' + id].text || '')}</div>`; }
+    return h + '</div>';
+  };
+  return `<div class="rm-banner ${open.length ? 'open' : ''}"><div class="rm-banner-t">${open.length ? `💬 Collector's remarks — <b>${open.length}</b> need${open.length === 1 ? 's' : ''} your action` : '💬 Collector\'s remarks — all acknowledged'}</div>${open.map(card).join('')}${done.length ? `<details class="rm-done"><summary>Acknowledged in the last 7 days (${done.length})</summary>${done.map(card).join('')}</details>` : ''}</div>`;
+}
+// ---- Event wiring (document-level delegation so re-renders never lose handlers)
+document.addEventListener('input', e=>{
+  const t = e.target;
+  if (t.matches && t.matches('[data-rm-draft]')) rmDraft[t.getAttribute('data-rm-draft')] = t.value;
+  if (t.matches && t.matches('[data-col-note]')) COLUI.note = t.value;
+});
+document.addEventListener('keydown', e=>{
+  if (e.key === 'Enter' && e.target.matches && e.target.matches('[data-col-pin]')){ e.preventDefault(); colDoLogin(e.target.closest('.col-box')); }
+});
+document.addEventListener('change', e=>{
+  const t = e.target;
+  if (t.matches && t.matches('[data-col-f]')){ COLUI[t.getAttribute('data-col-f')] = t.value; COLUI.confirm = false; COLUI.msg = ''; renderRemarkViews(); }
+  else if (t.matches && t.matches('[data-col-sel]')){ COLUI.sel[decodeURIComponent(t.getAttribute('data-col-sel'))] = t.checked; COLUI.confirm = false; renderRemarkViews(); }
+});
+document.addEventListener('click', async e=>{
+  const t = e.target.closest ? e.target.closest('button, a') : null;
+  if (!t) return;
+  const g = n=> t.getAttribute(n);
+  if (t.hasAttribute('data-col-login')){ colDoLogin(t.closest('.col-box')); return; }
+  if (t.hasAttribute('data-col-logout')){ colLogout(); return; }
+  if (t.hasAttribute('data-col-all')){ colReassignCandidates().slice(0, 200).forEach(it=> COLUI.sel[itemKey(it)] = true); COLUI.confirm = false; renderRemarkViews(); return; }
+  if (t.hasAttribute('data-col-none')){ COLUI.sel = {}; COLUI.confirm = false; renderRemarkViews(); return; }
+  if (t.hasAttribute('data-col-go')){ COLUI.confirm = true; COLUI.msg = ''; renderRemarkViews(); return; }
+  if (t.hasAttribute('data-col-cancel')){ COLUI.confirm = false; renderRemarkViews(); return; }
+  if (t.hasAttribute('data-col-do')){ t.disabled = true; await colDoReassign(); return; }
+  if (t.hasAttribute('data-rm-open')){ const id = g('data-rm-open'); rmOpen[id] = !rmOpen[id]; if (!rmOpen[id]) rmMsg[id] = null; renderRemarkViews(); const ta = document.querySelector('[data-rm-draft="' + id + '"]'); if (ta && rmOpen[id]) ta.focus(); return; }
+  if (t.hasAttribute('data-rm-send')){
+    const logId = g('data-rm-send'), id = 'n:' + logId, text = (rmDraft[id] || '').trim();
+    const l = workLog.find(x=> x.id === logId);
+    if (!l) return;
+    if (text.length < 2){ rmMsg[id] = { text:'Type your remark first.', cls:'err' }; renderRemarkViews(); return; }
+    t.disabled = true;
+    const r = await remarksApi({ action:'add', master: COL.pin, remark:{ id:'R' + Date.now() + Math.random().toString(36).slice(2, 7), logId, key: l.key, label: pfTitleOf(l), area: l.area || '', ea: pfEaOf(l), date: l.date, context: (l.note || '').replace(/\s+/g, ' ').slice(0, 200), text } });
+    if (r.ok){ delete rmDraft[id]; rmOpen[id] = false; rmMsg[id] = null; await pullRemarks(); renderRemarkViews(); return; }
+    if (r.wrong || r.locked){ COL.ok = false; COL.pin = ''; COL.msg = r.locked ? 'PIN locked — try later.' : 'The PIN was not accepted — please log in again.'; COL.msgCls = 'err'; renderRemarkViews(); return; }
+    rmMsg[id] = { text: r.network ? 'Cannot reach the server — your text is kept, try again.' : (r.error || 'Could not save the remark.'), cls:'err' }; renderRemarkViews(); return;
+  }
+  if (t.hasAttribute('data-rm-ack')){
+    const id = g('data-rm-ack'); t.disabled = true;
+    const r = await remarksApi({ action:'ack', id, name: eaUser || '', reply: (rmDraft['a:' + id] || '').trim() });
+    if (r.ok){ delete rmDraft['a:' + id]; rmOpen['a:' + id] = false; rmMsg['a:' + id] = null; await pullRemarks(); renderRemarkViews(); }
+    else { rmMsg['a:' + id] = { text:'Could not save — check the internet and try again.', cls:'err' }; t.disabled = false; renderRemarkViews(); }
+    return;
+  }
+  if (t.hasAttribute('data-rm-gowork')){ eaOpenKey = decodeURIComponent(g('data-rm-gowork')); renderEaPortal(true); const el = document.querySelector('.ea-card[data-k="' + encodeURIComponent(eaOpenKey) + '"]'); if (el) el.scrollIntoView({ behavior:'smooth', block:'start' }); return; }
+  if (t.hasAttribute('data-rm-sent')){ const r = await remarksApi({ action:'markSent', ids:[g('data-rm-sent')] }); if (r.ok){ await pullRemarks(); renderRemarkViews(); } return; }
+  if (t.hasAttribute('data-rm-requeue')){ const r = await remarksApi({ action:'requeue', master: COL.pin, id: g('data-rm-requeue') }); if (r.ok){ await pullRemarks(); renderRemarkViews(); } return; }
+  if (t.hasAttribute('data-rm-del')){ if (!confirm('Delete this remark? It will disappear for everyone.')) return; const r = await remarksApi({ action:'delete', master: COL.pin, id: g('data-rm-del') }); if (r.ok){ await pullRemarks(); renderRemarkViews(); } return; }
+  // data-rm-wa links just open WhatsApp in a new tab; the Collector then taps "Mark as posted"
+});
+window.__colReady = true;
+pullRemarks(); setInterval(()=>{ if (!document.hidden) pullRemarks(); }, 60000);
+renderRemarkViews();
+
 </script>
 </body>
 </html>
